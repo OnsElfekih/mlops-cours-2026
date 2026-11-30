@@ -33,10 +33,7 @@ def main() -> None:
 
     # Diviser les données : 80 % train et 20 % test
     train, test = train_test_split(
-        df,
-        test_size=cfg.test_size,
-        random_state=cfg.random_state,
-        stratify=y
+        df, test_size=cfg.test_size, random_state=cfg.random_state, stratify=y
     )
 
     # Créer le dossier et enregistrer les données
@@ -57,10 +54,7 @@ def main() -> None:
     features.to_parquet(PROCESSED / "features.parquet", index=False)
 
     # Calculer la proportion de la classe positive dans train et test
-    rate = (
-        cfg.encode_target(train[cfg.target]).mean(),
-        cfg.encode_target(test[cfg.target]).mean()
-    )
+    rate = (cfg.encode_target(train[cfg.target]).mean(), cfg.encode_target(test[cfg.target]).mean())
 
     # Afficher le résultat de la préparation
     print(

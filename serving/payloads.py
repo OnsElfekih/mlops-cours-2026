@@ -1,4 +1,3 @@
-
 """Corps de requête construits à partir de dataset.yaml et de vraies lignes de test.
 
 Deux protocoles d'inférence :

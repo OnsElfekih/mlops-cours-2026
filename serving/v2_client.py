@@ -1,4 +1,3 @@
-
 """Étape 8.3 — interroge Triton avec le protocole V2 et applique le seuil métier."""
 
 import argparse
@@ -29,9 +28,7 @@ params = call(args.host, f"/v2/models/{args.model}/config")["parameters"]
 threshold = float(params["decision_threshold"]["string_value"])
 positive = params["positive_class"]["string_value"]
 
-proba = v2_positive_proba(
-    call(args.host, f"/v2/models/{args.model}/infer", v2_body(rows))
-)
+proba = v2_positive_proba(call(args.host, f"/v2/models/{args.model}/infer", v2_body(rows)))
 
 decisions = [int(p >= threshold) for p in proba]
 
