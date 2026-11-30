@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT))
 from src.dataset_config import load_config  # noqa: E402
 
-API_VERSION = "1.0.0"
+API_VERSION = os.getenv("APP_VERSION", "1.0.0")
+
 MAX_BATCH = int(os.getenv("MAX_BATCH", "1000"))
 MODEL_PATH = Path(os.getenv("MODEL_PATH", ROOT / "packaging" / "model" / "model.onnx"))
 
@@ -90,6 +91,9 @@ def get_metadata():
         "model": {k: metadata.get(k) for k in MODEL_KEYS},
     }
 
+@app.get("/version")
+def version():
+    return {"version": API_VERSION, "model_version": MODEL_VERSION}
 
 @app.post("/predict", response_model=PredictResponse)
 def predict(req: PredictRequest):

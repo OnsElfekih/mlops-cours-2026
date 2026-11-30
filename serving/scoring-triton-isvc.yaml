@@ -1,0 +1,25 @@
+
+# Variante Triton : modèle ONNX du Lab 4 servi avec NVIDIA Triton.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: scoring-triton
+  namespace: scoring
+  annotations:
+    serving.kserve.io/deploymentMode: Knative
+spec:
+  predictor:
+    annotations:
+      serving.knative.dev/progress-deadline: "5400s"
+    minReplicas: 1
+    maxReplicas: 1
+    serviceAccountName: kserve-s3
+    model:
+      modelFormat:
+        name: onnx
+      runtime: kserve-tritonserver
+      protocolVersion: v2
+      storageUri: s3://models/triton
+      resources:
+        requests: {cpu: "500m", memory: "1Gi"}
+        limits: {cpu: "1", memory: "2Gi"}
