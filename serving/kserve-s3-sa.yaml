@@ -1,0 +1,9 @@
+
+# ServiceAccount KServe pour télécharger les modèles depuis SeaweedFS S3
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kserve-s3
+  namespace: scoring
+secrets:
+  - name: s3-credentials
