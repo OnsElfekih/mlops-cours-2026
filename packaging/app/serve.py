@@ -1,4 +1,3 @@
-
 """API de scoring : sert le modèle ONNX exporté à l'étape 1.
 
 Le schéma d'entrée est construit à partir de dataset.yaml : aucune colonne n'est écrite
@@ -91,9 +90,11 @@ def get_metadata():
         "model": {k: metadata.get(k) for k in MODEL_KEYS},
     }
 
+
 @app.get("/version")
 def version():
     return {"version": API_VERSION, "model_version": MODEL_VERSION}
+
 
 @app.post("/predict", response_model=PredictResponse)
 def predict(req: PredictRequest):

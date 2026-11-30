@@ -1,4 +1,3 @@
-
 """Résume les CSV de Locust en un tableau Markdown.
 
 Usage :
