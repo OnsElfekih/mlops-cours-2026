@@ -88,8 +88,9 @@ Le scale-to-zero est donc confirmé.
 Délai exact depuis la dernière requête : non mesuré.
 Démarrage à froid observé : 3.655 secondes.
 
-Les observations du scale-up sont conservées dans
-`reports/m5/autoscaling_run_1000.log`.
+Les observations proviennent du journal local
+`reports/m5/autoscaling_run_1000.log`,
+qui n'est pas inclus dans le dépôt Git.
 
 ### Observations complémentaires d'Eya
 
@@ -247,6 +248,8 @@ identiques reste à réaliser.
 
 ### Validation de l'intégration
 
-Le code retenu doit encore être validé ensemble avec
-`make check-m5` avant son intégration dans la branche
-commune `Ons/mlops-improvements`.
+La version intégrée a passé `make check-m5`
+avec 14/14 vérifications réussies le 30 novembre 2026.
+
+La fusion vers `Ons/mlops-improvements`
+reste soumise à la relecture du binôme.
