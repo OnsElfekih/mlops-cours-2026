@@ -9,7 +9,7 @@ resources:
 images:
   - name: scoring-api
     newName: localhost:5001/scoring-api
-    newTag: "2.1.59"
+    newTag: "2.1.61"
 patches:
   # Économie de RAM : zéro pod quand personne n'appelle (scale-to-zero), un seul au plus
   - target:
