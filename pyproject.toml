@@ -55,6 +55,11 @@ line-length = 100
 target-version = "py312"
 extend-exclude = ["labs/*/starter", "rag", "tools/build_pdf"]
 
+[tool.ruff.format]
+# src/prepare.py est une dépendance du stage DVC « prepare » : le reformater changerait son
+# hash et invaliderait le pipeline (dvc status). On le laisse tel quel.
+exclude = ["src/prepare.py"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 

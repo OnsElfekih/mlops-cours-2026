@@ -1,3 +1,5 @@
 # Fichiers YAML fournis par des projets amont ou générés par un outil (non édités à la main)
 infra/airflow/docker-compose.yaml
 gx/great_expectations.yml
+# Fichiers locaux de Great Expectations (ignorés par gx/.gitignore, pas par le .gitignore racine)
+gx/uncommitted/

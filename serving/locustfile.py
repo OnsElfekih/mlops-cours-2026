@@ -1,4 +1,3 @@
-
 """Test de charge de l'InferenceService (Lab 5).
 
 Rejoue de vraies lignes de test.csv.

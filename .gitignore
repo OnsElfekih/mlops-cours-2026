@@ -63,3 +63,4 @@ rag/docs/*.pdf
 
 # --- Cours : PDF générés (make pdf) ---
 dist/
+mlflow.log
