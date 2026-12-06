@@ -1,4 +1,3 @@
-
 # Variante Triton : modèle ONNX du Lab 4 servi avec NVIDIA Triton.
 apiVersion: serving.kserve.io/v1beta1
 kind: InferenceService

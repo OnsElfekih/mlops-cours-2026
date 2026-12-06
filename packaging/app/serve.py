@@ -1,5 +1,4 @@
-
-"""API de scoring : sert le modèle ONNX exporté à l'étape 1.
+"""API de scoring : sert le modèle ONNX exporté à l'étape 1 (déployée par GitOps, Lab 6).
 
 Le schéma d'entrée est construit à partir de dataset.yaml : aucune colonne n'est écrite
 ici, changer de dataset ne demande aucune modification de ce fichier.
@@ -91,9 +90,11 @@ def get_metadata():
         "model": {k: metadata.get(k) for k in MODEL_KEYS},
     }
 
+
 @app.get("/version")
 def version():
     return {"version": API_VERSION, "model_version": MODEL_VERSION}
+
 
 @app.post("/predict", response_model=PredictResponse)
 def predict(req: PredictRequest):
