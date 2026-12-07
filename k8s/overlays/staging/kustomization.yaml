@@ -8,8 +8,8 @@ resources:
 
 images:
   - name: scoring-api
-    newName: ghcr.io/onselfekih/mlops-cours-2026/scoring-api
-    newTag: "0.0.0"
+    newName: localhost:5001/scoring-api
+    newTag: "2.1.57"
 
 patches:
   - target:
