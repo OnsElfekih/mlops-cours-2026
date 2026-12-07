@@ -11,8 +11,8 @@ Dataset : `german-credit` · Image en prod à la fin du lab : `localhost:5001/sc
 > cluster** (`git-server`, namespace `gitops-e2e`, remote `local`) ; `gitops local-ci` joue le
 > rôle des jobs `build` + `deploy-staging` (image poussée sur `localhost:5001` au lieu de GHCR) ;
 > `GITOPS_REMOTE=local`, `CT_LOCAL_CI=1`. Le workflow `.github/workflows/ci.yml` est écrit et
-> ses jobs ont été rejoués en local (voir 3.1) ; son premier vrai run GitHub aura lieu à la
-> fusion de la PR. `k8s/argocd-app.yaml` pointe sur le dépôt de l'équipe (sed de l'étape 4.2) ;
+> ses jobs ont été rejoués en local (voir 3.1) ; le workflow a aussi réussi sur la
+> PR #22 (run CI scoring n° 1). `k8s/argocd-app.yaml` pointe sur le dépôt de l'équipe (sed de l'étape 4.2) ;
 > seule la copie appliquée sur mon cluster pointe sur `git://git-server.gitops-e2e…`.
 
 ## 1. Architecture
