@@ -6,7 +6,7 @@ name: CI scoring
 
 on:  # yamllint disable-line rule:truthy
   push:
-    branches: [main]
+    branches: [main, Ons/m6-gitops]
     paths:
       - "src/**"
       - "packaging/**"
@@ -114,14 +114,14 @@ jobs:
             -d @request.json
           docker rm -f api
       - name: Connexion à GHCR
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publier l'image testée
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v7
         with:
           context: .
