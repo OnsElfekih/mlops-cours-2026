@@ -18,7 +18,7 @@ on:  # yamllint disable-line rule:truthy
       - "uv.lock"
       - ".github/workflows/ci.yml"
   pull_request:
-    branches: [main]
+    branches: [main, Ons/mlops-improvements]
     paths:
       - "src/**"
       - "packaging/**"
