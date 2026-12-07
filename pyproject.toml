@@ -55,6 +55,10 @@ line-length = 100
 target-version = "py312"
 extend-exclude = ["labs/*/starter", "rag", "tools/build_pdf"]
 
+[tool.ruff.format]
+# src/prepare.py est une dépendance DVC : éviter qu'un formatage change son hash.
+exclude = ["src/prepare.py"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 

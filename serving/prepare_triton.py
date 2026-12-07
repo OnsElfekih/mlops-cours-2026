@@ -1,4 +1,3 @@
-
 """Étape 8.1 — dépôt de modèles Triton sur le S3 du cours, à partir du modèle ONNX du Lab 4.
 
 Arborescence produite :
@@ -68,7 +67,4 @@ for obj in s3.list_objects_v2(
     Bucket=BUCKET,
     Prefix=f"{PREFIX}/",
 )["Contents"]:
-    print(
-        f"s3://{BUCKET}/{obj['Key']}  "
-        f"({obj['Size']} octets)"
-    )
+    print(f"s3://{BUCKET}/{obj['Key']}  ({obj['Size']} octets)")
