@@ -63,3 +63,6 @@ rag/docs/*.pdf
 
 # --- Cours : PDF générés (make pdf) ---
 dist/
+
+# Log MLflow local créé sans URI de tracking
+mlflow.log
