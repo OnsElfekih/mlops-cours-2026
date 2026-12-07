@@ -8,7 +8,8 @@
 # Variables optionnelles : NS_PROD (scoring), NS_STAGING (scoring-staging),
 #   GATEWAY (http://localhost:30080), KFP_HOST (http://localhost:8080),
 #   CT_WEBHOOK_PORT (8095), CHECK_KFP_PORT (port-forward de secours, 18680),
-#   GITOPS_REMOTE (dépôt lu par Argo CD, origin), CHECK_ALLOW_LOCAL_REGISTRY=1 (CI du
+#   GITOPS_REMOTE (remote Git, origin), GITOPS_REF (révision Argo CD), CHECK_CI_BRANCH (main),
+#   CHECK_ALLOW_LOCAL_REGISTRY=1 (CI du
 #   cours : images de staging construites sur localhost:5001 au lieu de GHCR).
 # Les vérifications impossibles dans votre environnement (gh absent…) sont SKIP et ne
 # comptent pas comme des échecs. Code retour = nombre de vérifications en échec.
@@ -70,12 +71,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Ce qu'Argo CD applique, c'est origin/main (pas votre copie locale) : on le lit dans Git
+# Par défaut, vérifier la branche suivie par Argo CD ; après fusion, ce sera main.
 REMOTE=${GITOPS_REMOTE:-origin}
-git fetch --quiet "$REMOTE" main >/dev/null 2>&1
-REF="${REMOTE}/main"
+GITOPS_BRANCH=${GITOPS_BRANCH:-$(git rev-parse --abbrev-ref HEAD)}
+git fetch --quiet "$REMOTE" "$GITOPS_BRANCH" >/dev/null 2>&1
+REF=${GITOPS_REF:-"${REMOTE}/${GITOPS_BRANCH}"}
 git rev-parse --verify --quiet "$REF" >/dev/null || REF=HEAD
-export REF
+CI_BRANCH=${CHECK_CI_BRANCH:-$(git rev-parse --abbrev-ref HEAD)}
+export REF CI_BRANCH
 
 # --- CI ---------------------------------------------------------------------------
 ci_schema_ok() { # schéma officiel si check-jsonschema est disponible (uvx), structure sinon
@@ -99,9 +102,28 @@ EOF
 }
 ci_run_ok() {
   local conclusion
-  conclusion=$(t 30 gh run list --workflow ci.yml --branch main --limit 1 \
-    --json conclusion -q '.[0].conclusion')
-  echo "dernier run : ${conclusion:-aucun}"
+  if command -v gh >/dev/null 2>&1 && t 15 gh auth status >/dev/null 2>&1; then
+    conclusion=$(t 30 gh run list --workflow ci.yml --branch "$CI_BRANCH" --limit 1 \
+      --json conclusion -q '.[0].conclusion')
+  else
+    local branch_url
+    branch_url=${CI_BRANCH//\//%2F}
+    t 30 curl -fsS "https://api.github.com/repos/OnsElfekih/mlops-cours-2026/actions/runs?branch=${branch_url}&per_page=100" \
+      -o "$TMP/ci-runs.json" || return 1
+    conclusion=$(py - "$TMP/ci-runs.json" <<'EOF'
+import json
+import os
+import sys
+
+runs = json.load(open(sys.argv[1], encoding="utf-8")).get("workflow_runs", [])
+runs = [r for r in runs if r.get("path") == ".github/workflows/ci.yml"]
+runs.sort(key=lambda r: r.get("created_at", ""), reverse=True)
+value = runs[0].get("conclusion", "") if runs else ""
+print(value)
+EOF
+)
+  fi
+  echo "dernier run ci.yml (${CI_BRANCH}) : ${conclusion:-aucun}"
   [ "$conclusion" = "success" ]
 }
 tests_ok() { t 300 uv run --no-sync ruff check . && t 600 uv run --no-sync pytest -q; }
@@ -305,11 +327,11 @@ check "Fichiers du lab (workflow, k8s/, pipelines CT, tests, modèle versionné)
   "étapes 1, 2, 4 et 7" files_ok
 check ".github/workflows/ci.yml valide (schéma GitHub Actions, lint/tests/build/deploy)" \
   "étape 2 ; uvx check-jsonschema --builtin-schema vendor.github-workflows …" ci_schema_ok
-if command -v gh >/dev/null 2>&1 && t 15 gh auth status >/dev/null 2>&1; then
-  check "Dernier run de la CI sur main : success (gh run list)" \
-    "onglet Actions de votre fork ; gh run view --log-failed" ci_run_ok
+if command -v curl >/dev/null 2>&1; then
+  check "Dernier run CI scoring sur ${CI_BRANCH} : success (GitHub Actions)" \
+    "onglet Actions ; vérifier .github/workflows/ci.yml sur ${CI_BRANCH}" ci_run_ok
 else
-  skip "Dernier run de la CI sur main" "gh absent ou non authentifié (gh auth login)"
+  skip "Dernier run de la CI" "curl absent"
 fi
 check "Lint + tests locaux (ruff, pytest)" "uv run pytest -q (étape 1)" tests_ok
 check "Overlays Kustomize staging et prod construits" "kubectl kustomize k8s/overlays/prod" \
