@@ -9,7 +9,7 @@ resources:
 images:
   - name: scoring-api
     newName: localhost:5001/scoring-api
-    newTag: "2.0.0"
+    newTag: "2.1.57"
 
 patches:
   - path: canary.yaml
