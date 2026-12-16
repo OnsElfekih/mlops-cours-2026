@@ -2,7 +2,7 @@
 
 Auteure : Ons El Fekih
 Date : 16/12/2026
-Branche : lab/m7-monitoring
+Branche : Ons/m7-monitoring
 Dataset : German Credit
 
 ## 1. Architecture déployée
@@ -488,3 +488,15 @@ La présence du fichier, son contenu JSON,
 son titre et son UID ont été vérifiés.
 
 Les critères de validation restent inchangés.
+
+## Annexe — Renommage de la branche
+
+Les expérimentations du Lab 7 ont été réalisées
+sur lab/m7-monitoring.
+
+Après validation 15/15, cette branche a été renommée
+Ons/m7-monitoring pour respecter la convention
+de nommage des labs précédents.
+
+L'ancienne branche distante a été supprimée.
+La branche main reste inchangée.
