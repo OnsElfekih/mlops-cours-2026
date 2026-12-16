@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-16T14:52:08+00:00",
+  "namespace": "scoring",
+  "isvc": "scoring-model",
+  "window": "5m",
+  "stable": "scoring-model-predictor-00006",
+  "canary": "scoring-model-predictor-00007",
+  "canary_percent": 50,
+  "decision": "PROMOTE",
+  "command": "uv run python -m pipelines.gitops promote",
+  "checks": [
+    {
+      "check": "observabilité",
+      "status": "PASS",
+      "detail": "métriques du canary scrapées (up=1)"
+    },
+    {
+      "check": "volume",
+      "status": "PASS",
+      "detail": "stable 5362 / canary 639 requêtes /predict (minimum 100)"
+    },
+    {
+      "check": "erreurs",
+      "status": "PASS",
+      "detail": "5xx canary 0.00% (stable 0.00%, max 1.00%)"
+    },
+    {
+      "check": "latence",
+      "status": "PASS",
+      "detail": "P95 canary 4.7 ms (stable 4.8 ms, max 30 ms)"
+    },
+    {
+      "check": "scores",
+      "status": "PASS",
+      "detail": "PSI des scores canary/stable 0.027 (max 0.25)"
+    },
+    {
+      "check": "décisions",
+      "status": "PASS",
+      "detail": "taux de décision positive canary 59.1% vs stable 59.3% (écart -0.2%, max ±10%)"
+    }
+  ],
+  "stats": {
+    "scoring-model-predictor-00006": {
+      "model_version": "13",
+      "api_version": "2.1.13",
+      "threshold": "0.3182",
+      "requests": 5362,
+      "predictions": 5362,
+      "error_rate": 0.0,
+      "p95_ms": 4.8,
+      "positive_rate": 0.5932469572045543,
+      "mean_score": 0.4161533842811783,
+      "up": 1.0
+    },
+    "scoring-model-predictor-00007": {
+      "model_version": "13",
+      "api_version": "2.1.13",
+      "threshold": "0.3182",
+      "requests": 639,
+      "predictions": 639,
+      "error_rate": 0.0,
+      "p95_ms": 4.7,
+      "positive_rate": 0.5914332784184514,
+      "mean_score": 0.41446088399290054,
+      "up": 1.0
+    }
+  },
+  "queries": {
+    "requests": "sum by (revision) (increase(http_requests_total{namespace=\"scoring\",isvc=\"scoring-model\",handler=\"/predict\"}[5m]))",
+    "errors": "sum by (revision) (increase(http_requests_total{namespace=\"scoring\",isvc=\"scoring-model\",handler=\"/predict\",code=~\"5..\"}[5m]))",
+    "predictions": "sum by (revision) (increase(ml_predictions_total{namespace=\"scoring\",isvc=\"scoring-model\"}[5m]))",
+    "positives": "sum by (revision) (increase(ml_predictions_total{namespace=\"scoring\",isvc=\"scoring-model\",outcome=\"1\"}[5m]))",
+    "score_sum": "sum by (revision) (increase(ml_prediction_score_sum{namespace=\"scoring\",isvc=\"scoring-model\"}[5m]))",
+    "p95_seconds": "histogram_quantile(0.95, sum by (revision, le) (rate(ml_inference_latency_seconds_bucket{namespace=\"scoring\",isvc=\"scoring-model\"}[5m])))",
+    "score_buckets": "sum by (revision, le) (increase(ml_prediction_score_bucket{namespace=\"scoring\",isvc=\"scoring-model\"}[5m]))",
+    "model_info": "max by (revision, model_version, api_version, threshold) (ml_model_info{namespace=\"scoring\",isvc=\"scoring-model\"})",
+    "up": "max by (revision) (up{namespace=\"scoring\",isvc=\"scoring-model\"})"
+  }
+}
