@@ -8,8 +8,8 @@ resources:
 
 images:
   - name: scoring-api
-    newName: localhost:5001/scoring-api
-    newTag: "2.0.0"
+    newName: ghcr.io/onselfekih/mlops-cours-2026/scoring-api
+    newTag: "2.1.13"
 
 patches:
   - path: canary.yaml
