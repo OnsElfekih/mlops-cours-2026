@@ -214,7 +214,24 @@ ont réussi.
 
 Le rendu Kustomize référence scoring-sa.
 Son utilisation effective par le pod de production
-reste à vérifier après le déploiement du Lab 8.
+est validée le 18 décembre 2026.
+
+Argo CD scoring-prod est Synced et Healthy sur la branche
+Ons/m8-governance.
+
+L'InferenceService scoring-model utilise scoring-sa.
+Le pod est Running et ne possède aucun volume de jeton Kubernetes.
+
+Le contrôle automatique du Lab 8 valide 29 vérifications sur 29.
+
+Preuves :
+
+- [Déploiement RBAC](m8/screenshots/rbac-production-validation.png)
+- [Contrôle du jeton Kubernetes](m8/screenshots/rbac-token-validation.png)
+- [Validation automatique](m8/check-m8-final.txt)
+
+Cette validation technique ne constitue pas une certification
+de conformité réglementaire.
 
 ### Gestion des secrets
 
@@ -269,7 +286,6 @@ Aucune valeur secrète n'est intégrée au manifeste ESO.
 - Absence d'analyse d'impact sur les droits fondamentaux.
 - Politique de conservation documentaire sur dix ans non démontrée.
 - Évaluation de conformité et enregistrement européen non réalisés.
-- Intégration effective du ServiceAccount scoring-sa encore à vérifier.
 
 Les mécanismes GitOps, SHAP et MLflow ne remplacent pas
 les obligations humaines, juridiques ou organisationnelles.

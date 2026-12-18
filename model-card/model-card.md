@@ -481,7 +481,25 @@ s3-credentials dans le namespace scoring.
 Le montage automatique du token est désactivé.
 
 Le rendu Kustomize et les cinq tests Kubernetes sont validés.
-Le déploiement effectif de cette identité reste à vérifier.
+Le déploiement effectif de cette identité est validé le 18 décembre 2026.
+
+- Argo CD : scoring-prod, Synced et Healthy.
+- Branche de déploiement : Ons/m8-governance.
+- Révision : ac83395edf7bc31e84cc187d9a8d6344082a0af1.
+- InferenceService scoring-model : ServiceAccount scoring-sa.
+- Pod de scoring : Running.
+- Nombre de volumes de jeton Kubernetes : 0.
+- Validation automatique du Lab 8 : 29/29.
+
+Preuves :
+
+- [Déploiement RBAC](../reports/m8/screenshots/rbac-production-validation.png)
+- [Absence de jeton Kubernetes](../reports/m8/screenshots/rbac-token-validation.png)
+- [Validation du Lab 8](../reports/m8/check-m8-final.txt)
+
+L'image distroless a été validée séparément.
+Le déploiement KServe conserve l'image scoring-api:2.1.13.
+La branche main reste inchangée.
 
 External Secrets Operator v2.11.0 est installé et opérationnel.
 
