@@ -8,7 +8,7 @@ prepare:
 train:
   model: logistic_regression #Algorithme utilisé pour l'entraînement
   C: 0.1 #Régularisation de la régression logistique
-  class_weight: balanced 
+  class_weight: balanced
   n_estimators: 200 #Nombre d'arbres pour les modèles d'ensemble
   max_depth: 8
   learning_rate: 0.1 #Taux d'apprentissage du Gradient Boosting
