@@ -137,7 +137,33 @@ Ces contrôles ont été réalisés sur le cluster existant.
 La production reste pilotée par la branche Ons/m8-governance.
 
 La synchronisation Argo CD de la branche consolidée
-reste à vérifier avant la fusion dans main.
+est validée sur l'environnement staging.
+
+- Branche : Ons/mlops-improvements.
+- Révision technique validée : e205cc5.
+- Synchronisation Argo CD : Synced.
+- KServe et Knative : Ready.
+- Trafic staging : 234 demandes, 0 erreur.
+- Pod staging : Running, 2/2.
+- Redémarrages du pod : 0.
+- Production Lab 8 : Synced et Healthy, RBAC conservé.
+
+### Particularité du scale-to-zero
+
+Le staging conserve minReplicas=0 et maxReplicas=1.
+
+KServe indique Ready=True, mais modelStatus.transitionStatus
+reste InProgress. Argo CD affiche donc Progressing.
+
+L'absence d'erreurs lors des tests et l'égalité entre
+la dernière révision créée et la dernière révision prête
+confirment le fonctionnement du service lors de la validation.
+
+Ce comportement est documenté dans :
+https://github.com/kserve/kserve/issues/6079
+
+La configuration scale-to-zero est conservée afin de limiter
+la consommation des ressources du cluster.
 
 La fusion dans main sera réalisée après validation et relecture
 du travail commun par le binôme.
