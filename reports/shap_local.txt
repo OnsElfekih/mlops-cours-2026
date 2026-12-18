@@ -1,0 +1,29 @@
+
+refus_net — demande 230 : P(bad) = 0.884 → REFUS
+  vers le refus : checking_status = <0 (+0.63)
+                  other_payment_plans = bank (+0.52)
+                  property_magnitude = no known property (+0.37)
+  vers l'accord : personal_status = male single (-0.19) [attribut sensible]
+                  housing = for free (-0.04)
+                  existing_credits = 1 (-0.04)
+  bascule si l'on change seulement : aucun
+
+acceptation_nette — demande 160 : P(bad) = 0.032 → ACCORD
+  vers le refus : num_dependents = 2 (+0.18)
+                  own_telephone = none (+0.12)
+                  existing_credits = 2 (+0.07)
+  vers l'accord : checking_status = no checking (-0.68)
+                  installment_commitment = 1 (-0.54)
+                  savings_status = no known savings (-0.53)
+  bascule si l'on change seulement : aucun
+
+cas_limite — demande 807 : P(bad) = 0.318 → ACCORD
+  vers le refus : employment = <1 (+0.34)
+                  checking_status = 0<=X<200 (+0.33)
+                  savings_status = <100 (+0.21)
+  vers l'accord : foreign_worker = no (-0.52) [attribut sensible]
+                  purpose = radio/tv (-0.25)
+                  duration = 6 (-0.25)
+  bascule si l'on change seulement : age -> <25, personal_status -> female div/dep/mar, personal_status -> male div/sep, foreign_worker -> yes
+
+-> 3 waterfall(s) + reports/explanations_local.md
