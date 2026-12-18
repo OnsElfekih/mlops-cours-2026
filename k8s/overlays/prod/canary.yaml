@@ -6,4 +6,4 @@ metadata:
 
 spec:
   predictor:
-    canaryTrafficPercent: 0
+    canaryTrafficPercent: 100
