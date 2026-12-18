@@ -152,7 +152,8 @@ def main() -> None:
             sample_weight_name=f"{last_step}__sample_weight",  # poids routés vers le modèle
         )
         eg.fit(X_train[cfg_wo.features], y_train, sensitive_features=g_train)
-        y_eg = eg.predict(X_test[cfg_wo.features], random_state=cfg.random_state)  # classifieur randomisé
+        # Classifieur randomisé
+        y_eg = eg.predict(X_test[cfg_wo.features], random_state=cfg.random_state)
         decisions["exponentiated_gradient"] = (y_eg, False)
 
         results = {
