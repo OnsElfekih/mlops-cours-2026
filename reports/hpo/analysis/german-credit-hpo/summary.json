@@ -1,0 +1,19 @@
+{
+  "study_name": "german-credit-hpo",
+  "total_trials": 20,
+  "states": {
+    "COMPLETE": 11,
+    "PRUNED": 9
+  },
+  "best_trial": 14,
+  "best_cv_roc_auc": 0.7776464838134668,
+  "best_params": {
+    "C": 0.048164079340684084,
+    "class_weight": null
+  },
+  "parameter_importance": {
+    "C": 0.7153634046404729,
+    "class_weight": 0.2846365953595271
+  },
+  "importance_completed_trials_only": true
+}

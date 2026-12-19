@@ -30,11 +30,12 @@ drift:
 
 # Extension HPO - Optuna
 hpo:
-  study_name: german-credit-hpo
+  study_name: german-credit-hpo-kfp-v1
   storage: sqlite:///reports/hpo/optuna.db
   model: logistic_regression
   n_trials: 20
   n_folds: 3
+  parallelism: 3
   seed: 42
   search_space:
     C:

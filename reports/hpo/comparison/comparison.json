@@ -1,0 +1,13 @@
+{
+  "grid_search_finished_runs": 22,
+  "grid_search_logistic_runs": 8,
+  "best_grid_by_roc_auc": {
+    "run_id": "15dae2713f93459dbf894a4cc083f058",
+    "roc_auc": 0.8095238095238096,
+    "business_cost": 113.0
+  },
+  "baseline_run_id": "41645c9d37064912b1ac81334bce04f1",
+  "candidate_run_id": "bb00067b2f2646989d6fae189f1bb26a",
+  "comparison_protocol": "Historical exploratory comparison on test metrics",
+  "controlled_cv_comparison": false
+}
