@@ -13,3 +13,12 @@ images:
 
 patches:
   - path: canary.yaml
+
+  # Lab 8 : identite minimale de l'API de scoring.
+  - target:
+      kind: InferenceService
+      name: scoring-model
+    patch: |-
+      - op: add
+        path: /spec/predictor/serviceAccountName
+        value: scoring-sa
