@@ -1,0 +1,19 @@
+{
+  "study_name": "german-credit-hpo-kfp-v1-b2802f1b189e4163aea1edd394cdfa8c",
+  "total_trials": 20,
+  "states": {
+    "COMPLETE": 16,
+    "PRUNED": 4
+  },
+  "best_trial": 13,
+  "best_cv_roc_auc": 0.7771537720660112,
+  "best_params": {
+    "C": 0.046747047229191346,
+    "class_weight": "balanced"
+  },
+  "parameter_importance": {
+    "C": 0.7832947812964306,
+    "class_weight": 0.21670521870356943
+  },
+  "importance_completed_trials_only": true
+}

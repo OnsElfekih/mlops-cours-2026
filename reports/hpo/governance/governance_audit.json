@@ -1,0 +1,462 @@
+{
+  "mode": "dry_run",
+  "fairness_source_commit": "8146f3f",
+  "test_rows": 200,
+  "test_sha256": "4104e35ba9a88f7d47eeecb893ee25de1f9ee1886824b646f31f3c9320136fd0",
+  "promotion_threshold": 0.7,
+  "max_cost_increase": 0.0,
+  "fairness_acceptance_ratio_reference": 0.8,
+  "minimum_group_size": 30,
+  "models": {
+    "champion_v13": {
+      "uri": "models:/scoring-model/13",
+      "run_id": "41645c9d37064912b1ac81334bce04f1",
+      "threshold": 0.3182,
+      "metrics": {
+        "roc_auc": 0.8026190476190477,
+        "average_precision": 0.6241936901561487,
+        "f1": 0.5875706214689266,
+        "precision": 0.4444444444444444,
+        "recall": 0.8666666666666667,
+        "accuracy": 0.635,
+        "business_cost": 105.0
+      },
+      "fairness": {
+        "age": {
+          "indicators": {
+            "demographic_parity_difference": 0.13330148112756812,
+            "demographic_parity_ratio": 0.8074534161490683,
+            "acceptance_rate_ratio": 0.6977248104008668,
+            "equalized_odds_difference": 0.041666666666666685,
+            "false_positive_rate_difference": 0.041666666666666685
+          },
+          "groups": {
+            "<25": {
+              "n": 39.0,
+              "taux_defaut": 0.4871794872,
+              "taux_refus": 0.6923076923,
+              "TPR": 0.8947368421,
+              "FPR": 0.5,
+              "cout_moyen": 0.5128205128,
+              "refus_ic95_bas": 0.551444548,
+              "refus_ic95_haut": 0.8333333333
+            },
+            ">=25": {
+              "n": 161.0,
+              "taux_defaut": 0.2546583851,
+              "taux_refus": 0.5590062112,
+              "TPR": 0.8536585366,
+              "FPR": 0.4583333333,
+              "cout_moyen": 0.5279503106,
+              "refus_ic95_bas": 0.4702199477,
+              "refus_ic95_haut": 0.6307598374
+            }
+          },
+          "small_groups": [],
+          "four_fifths_passed": false
+        },
+        "personal_status": {
+          "indicators": {
+            "demographic_parity_difference": 0.18796888024451242,
+            "demographic_parity_ratio": 0.7333464722112731,
+            "acceptance_rate_ratio": 0.6108714408973253,
+            "equalized_odds_difference": 0.33333333333333337,
+            "false_positive_rate_difference": 0.1925087108013937
+          },
+          "groups": {
+            "female div/dep/mar": {
+              "n": 61.0,
+              "taux_defaut": 0.3278688525,
+              "taux_refus": 0.7049180328,
+              "TPR": 0.95,
+              "FPR": 0.5853658537,
+              "cout_moyen": 0.4754098361,
+              "refus_ic95_bas": 0.5740555556,
+              "refus_ic95_haut": 0.8
+            },
+            "male div/sep": {
+              "n": 9.0,
+              "taux_defaut": 0.3333333333,
+              "taux_refus": 0.6666666667,
+              "TPR": 1.0,
+              "FPR": 0.5,
+              "cout_moyen": 0.3333333333,
+              "refus_ic95_bas": 0.3326923077,
+              "refus_ic95_haut": 1.0
+            },
+            "male mar/wid": {
+              "n": 12.0,
+              "taux_defaut": 0.25,
+              "taux_refus": 0.5833333333,
+              "TPR": 0.6666666667,
+              "FPR": 0.5555555556,
+              "cout_moyen": 0.8333333333,
+              "refus_ic95_bas": 0.25,
+              "refus_ic95_haut": 0.875
+            },
+            "male single": {
+              "n": 118.0,
+              "taux_defaut": 0.2881355932,
+              "taux_refus": 0.5169491525,
+              "TPR": 0.8235294118,
+              "FPR": 0.3928571429,
+              "cout_moyen": 0.5338983051,
+              "refus_ic95_bas": 0.417212932,
+              "refus_ic95_haut": 0.5983333333
+            }
+          },
+          "small_groups": [
+            "male div/sep",
+            "male mar/wid"
+          ],
+          "four_fifths_passed": false
+        },
+        "foreign_worker": {
+          "indicators": {
+            "demographic_parity_difference": 0.25945017182130586,
+            "demographic_parity_ratio": 0.5623188405797102,
+            "acceptance_rate_ratio": 0.6108247422680413,
+            "equalized_odds_difference": 0.2740740740740741,
+            "false_positive_rate_difference": 0.2740740740740741
+          },
+          "groups": {
+            "no": {
+              "n": 6.0,
+              "taux_defaut": 0.1666666667,
+              "taux_refus": 0.3333333333,
+              "TPR": 1.0,
+              "FPR": 0.2,
+              "cout_moyen": 0.1666666667,
+              "refus_ic95_bas": 0.0,
+              "refus_ic95_haut": 0.8375
+            },
+            "yes": {
+              "n": 194.0,
+              "taux_defaut": 0.3041237113,
+              "taux_refus": 0.5927835052,
+              "TPR": 0.8644067797,
+              "FPR": 0.4740740741,
+              "cout_moyen": 0.5360824742,
+              "refus_ic95_bas": 0.5050912182,
+              "refus_ic95_haut": 0.6596215647
+            }
+          },
+          "small_groups": [
+            "no"
+          ],
+          "four_fifths_passed": false
+        }
+      }
+    },
+    "optuna_v15": {
+      "uri": "models:/scoring-model/15",
+      "run_id": "bb00067b2f2646989d6fae189f1bb26a",
+      "threshold": 0.3182,
+      "metrics": {
+        "roc_auc": 0.8075,
+        "average_precision": 0.6637081022191057,
+        "f1": 0.6438356164383562,
+        "precision": 0.5465116279069767,
+        "recall": 0.7833333333333333,
+        "accuracy": 0.74,
+        "business_cost": 104.0
+      },
+      "fairness": {
+        "age": {
+          "indicators": {
+            "demographic_parity_difference": 0.16658703615225356,
+            "demographic_parity_ratio": 0.704686617730096,
+            "acceptance_rate_ratio": 0.7234998678297647,
+            "equalized_odds_difference": 0.08333333333333331,
+            "false_positive_rate_difference": 0.08333333333333331
+          },
+          "groups": {
+            "<25": {
+              "n": 39.0,
+              "taux_defaut": 0.4871794872,
+              "taux_refus": 0.5641025641,
+              "TPR": 0.7894736842,
+              "FPR": 0.35,
+              "cout_moyen": 0.6923076923,
+              "refus_ic95_bas": 0.4188709677,
+              "refus_ic95_haut": 0.7223484848
+            },
+            ">=25": {
+              "n": 161.0,
+              "taux_defaut": 0.2546583851,
+              "taux_refus": 0.397515528,
+              "TPR": 0.7804878049,
+              "FPR": 0.2666666667,
+              "cout_moyen": 0.4782608696,
+              "refus_ic95_bas": 0.3175584465,
+              "refus_ic95_haut": 0.4744426752
+            }
+          },
+          "small_groups": [],
+          "four_fifths_passed": false
+        },
+        "personal_status": {
+          "indicators": {
+            "demographic_parity_difference": 0.29378531073446323,
+            "demographic_parity_ratio": 0.5593220338983051,
+            "acceptance_rate_ratio": 0.5315315315315315,
+            "equalized_odds_difference": 0.33333333333333337,
+            "false_positive_rate_difference": 0.27380952380952384
+          },
+          "groups": {
+            "female div/dep/mar": {
+              "n": 61.0,
+              "taux_defaut": 0.3278688525,
+              "taux_refus": 0.5081967213,
+              "TPR": 0.85,
+              "FPR": 0.3414634146,
+              "cout_moyen": 0.4754098361,
+              "refus_ic95_bas": 0.3925945378,
+              "refus_ic95_haut": 0.6299603175
+            },
+            "male div/sep": {
+              "n": 9.0,
+              "taux_defaut": 0.3333333333,
+              "taux_refus": 0.6666666667,
+              "TPR": 1.0,
+              "FPR": 0.5,
+              "cout_moyen": 0.3333333333,
+              "refus_ic95_bas": 0.3326923077,
+              "refus_ic95_haut": 1.0
+            },
+            "male mar/wid": {
+              "n": 12.0,
+              "taux_defaut": 0.25,
+              "taux_refus": 0.4166666667,
+              "TPR": 0.6666666667,
+              "FPR": 0.3333333333,
+              "cout_moyen": 0.6666666667,
+              "refus_ic95_bas": 0.0909090909,
+              "refus_ic95_haut": 0.75
+            },
+            "male single": {
+              "n": 118.0,
+              "taux_defaut": 0.2881355932,
+              "taux_refus": 0.3728813559,
+              "TPR": 0.7352941176,
+              "FPR": 0.2261904762,
+              "cout_moyen": 0.5423728814,
+              "refus_ic95_bas": 0.2752034626,
+              "refus_ic95_haut": 0.4531901042
+            }
+          },
+          "small_groups": [
+            "male div/sep",
+            "male mar/wid"
+          ],
+          "four_fifths_passed": false
+        },
+        "foreign_worker": {
+          "indicators": {
+            "demographic_parity_difference": 0.2714776632302406,
+            "demographic_parity_ratio": 0.3803921568627451,
+            "acceptance_rate_ratio": 0.6742268041237113,
+            "equalized_odds_difference": 0.28888888888888886,
+            "false_positive_rate_difference": 0.28888888888888886
+          },
+          "groups": {
+            "no": {
+              "n": 6.0,
+              "taux_defaut": 0.1666666667,
+              "taux_refus": 0.1666666667,
+              "TPR": 1.0,
+              "FPR": 0.0,
+              "cout_moyen": 0.0,
+              "refus_ic95_bas": 0.0,
+              "refus_ic95_haut": 0.5
+            },
+            "yes": {
+              "n": 194.0,
+              "taux_defaut": 0.3041237113,
+              "taux_refus": 0.4381443299,
+              "TPR": 0.7796610169,
+              "FPR": 0.2888888889,
+              "cout_moyen": 0.5360824742,
+              "refus_ic95_bas": 0.3555346957,
+              "refus_ic95_haut": 0.5079711384
+            }
+          },
+          "small_groups": [
+            "no"
+          ],
+          "four_fifths_passed": false
+        }
+      }
+    },
+    "optuna_v106": {
+      "uri": "models:/m-798161d8a6c646a89342a5bd2598a992",
+      "run_id": "40f9eda35f494ef4bc68f7edcdf8c894",
+      "threshold": 0.3182,
+      "metrics": {
+        "roc_auc": 0.8089285714285713,
+        "average_precision": 0.6625198582517468,
+        "f1": 0.5380710659898477,
+        "precision": 0.38686131386861317,
+        "recall": 0.8833333333333333,
+        "accuracy": 0.545,
+        "business_cost": 119.0
+      },
+      "fairness": {
+        "age": {
+          "indicators": {
+            "demographic_parity_difference": 0.1683389074693422,
+            "demographic_parity_ratio": 0.7948369565217391,
+            "acceptance_rate_ratio": 0.5160256410256411,
+            "equalized_odds_difference": 0.11666666666666659,
+            "false_positive_rate_difference": 0.11666666666666659
+          },
+          "groups": {
+            "<25": {
+              "n": 39.0,
+              "taux_defaut": 0.4871794872,
+              "taux_refus": 0.8205128205,
+              "TPR": 0.9473684211,
+              "FPR": 0.7,
+              "cout_moyen": 0.4871794872,
+              "refus_ic95_bas": 0.7100250627,
+              "refus_ic95_haut": 0.9304615927
+            },
+            ">=25": {
+              "n": 161.0,
+              "taux_defaut": 0.2546583851,
+              "taux_refus": 0.652173913,
+              "TPR": 0.8536585366,
+              "FPR": 0.5833333333,
+              "cout_moyen": 0.6211180124,
+              "refus_ic95_bas": 0.5874729938,
+              "refus_ic95_haut": 0.7197452229
+            }
+          },
+          "small_groups": [],
+          "four_fifths_passed": false
+        },
+        "personal_status": {
+          "indicators": {
+            "demographic_parity_difference": 0.20621468926553677,
+            "demographic_parity_ratio": 0.7525423728813558,
+            "acceptance_rate_ratio": 0.44696969696969696,
+            "equalized_odds_difference": 0.35317460317460314,
+            "false_positive_rate_difference": 0.35317460317460314
+          },
+          "groups": {
+            "female div/dep/mar": {
+              "n": 61.0,
+              "taux_defaut": 0.3278688525,
+              "taux_refus": 0.7540983607,
+              "TPR": 0.95,
+              "FPR": 0.6585365854,
+              "cout_moyen": 0.5245901639,
+              "refus_ic95_bas": 0.6592888101,
+              "refus_ic95_haut": 0.8485227273
+            },
+            "male div/sep": {
+              "n": 9.0,
+              "taux_defaut": 0.3333333333,
+              "taux_refus": 0.7777777778,
+              "TPR": 1.0,
+              "FPR": 0.6666666667,
+              "cout_moyen": 0.4444444444,
+              "refus_ic95_bas": 0.4285714286,
+              "refus_ic95_haut": 1.0
+            },
+            "male mar/wid": {
+              "n": 12.0,
+              "taux_defaut": 0.25,
+              "taux_refus": 0.8333333333,
+              "TPR": 0.6666666667,
+              "FPR": 0.8888888889,
+              "cout_moyen": 1.0833333333,
+              "refus_ic95_bas": 0.5714285714,
+              "refus_ic95_haut": 1.0
+            },
+            "male single": {
+              "n": 118.0,
+              "taux_defaut": 0.2881355932,
+              "taux_refus": 0.6271186441,
+              "TPR": 0.8529411765,
+              "FPR": 0.5357142857,
+              "cout_moyen": 0.593220339,
+              "refus_ic95_bas": 0.5390293669,
+              "refus_ic95_haut": 0.7073228256
+            }
+          },
+          "small_groups": [
+            "male div/sep",
+            "male mar/wid"
+          ],
+          "four_fifths_passed": false
+        },
+        "foreign_worker": {
+          "indicators": {
+            "demographic_parity_difference": 0.19072164948453607,
+            "demographic_parity_ratio": 0.7238805970149254,
+            "acceptance_rate_ratio": 0.6185567010309279,
+            "equalized_odds_difference": 0.20740740740740737,
+            "false_positive_rate_difference": 0.20740740740740737
+          },
+          "groups": {
+            "no": {
+              "n": 6.0,
+              "taux_defaut": 0.1666666667,
+              "taux_refus": 0.5,
+              "TPR": 1.0,
+              "FPR": 0.4,
+              "cout_moyen": 0.3333333333,
+              "refus_ic95_bas": 0.0,
+              "refus_ic95_haut": 1.0
+            },
+            "yes": {
+              "n": 194.0,
+              "taux_defaut": 0.3041237113,
+              "taux_refus": 0.6907216495,
+              "TPR": 0.8813559322,
+              "FPR": 0.6074074074,
+              "cout_moyen": 0.6030927835,
+              "refus_ic95_bas": 0.6215526681,
+              "refus_ic95_haut": 0.7538461538
+            }
+          },
+          "small_groups": [
+            "no"
+          ],
+          "four_fifths_passed": false
+        }
+      }
+    }
+  },
+  "decisions": {
+    "optuna_v15": {
+      "performance_checks": {
+        "roc_auc": true,
+        "business_cost": true
+      },
+      "performance_gate_passed": true,
+      "fairness_status": "review_required",
+      "promotion_executed": false
+    },
+    "optuna_v106": {
+      "performance_checks": {
+        "roc_auc": true,
+        "business_cost": false
+      },
+      "performance_gate_passed": false,
+      "fairness_status": "review_required",
+      "promotion_executed": false
+    }
+  },
+  "aliases_before": {
+    "champion": "13",
+    "challenger": "14",
+    "optuna-candidate": "15"
+  },
+  "aliases_after": {
+    "champion": "13",
+    "challenger": "14",
+    "optuna-candidate": "15"
+  }
+}

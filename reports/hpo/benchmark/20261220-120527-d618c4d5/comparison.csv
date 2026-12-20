@@ -1,0 +1,3 @@
+method,total_trials,completed,pruned,failed,folds_evaluated,elapsed_seconds,best_trial,best_cv_roc_auc,best_params,best_cv_business_cost
+grid_search,20,20,0,0,60,1.7290033090002908,19,0.7777584909819256,"{'C': 0.046415888336127795, 'class_weight': None}",149.0
+optuna,20,11,9,0,51,1.370333257999846,11,0.7777574128380581,"{'C': 0.049722859533622515, 'class_weight': None}",147.33333333333334

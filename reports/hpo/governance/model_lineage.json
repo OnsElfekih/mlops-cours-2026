@@ -1,0 +1,163 @@
+{
+  "current_data": {
+    "raw_md5": "24b8e38b9c8688d495afc8eb5cb40127",
+    "train_sha256": "6f46679c92745bc4d2c5646651ace59fcc010d89908a502a06c43f73089300e4",
+    "test_sha256": "4104e35ba9a88f7d47eeecb893ee25de1f9ee1886824b646f31f3c9320136fd0"
+  },
+  "registered_versions": {
+    "13": {
+      "run_id": "41645c9d37064912b1ac81334bce04f1",
+      "source": "models:/m-e899cbe0199a416791bb12921fbd752e",
+      "status": "READY",
+      "params": {
+        "model": "logistic_regression",
+        "random_state": "42",
+        "C": "0.1",
+        "class_weight": "balanced",
+        "decision_threshold": "0.3182"
+      },
+      "raw_data_md5": "e0b5e99c61c5045d1e41457999186a7c"
+    },
+    "14": {
+      "run_id": "dcba9087dfa24fd0854848112551abed",
+      "source": "models:/m-8bdf57f526c64a03ac9067a1bdb75d32",
+      "status": "READY",
+      "params": {
+        "model": "logistic_regression",
+        "random_state": "42",
+        "C": "0.1",
+        "class_weight": "balanced",
+        "decision_threshold": "0.3182"
+      },
+      "raw_data_md5": "24b8e38b9c8688d495afc8eb5cb40127"
+    },
+    "15": {
+      "run_id": "bb00067b2f2646989d6fae189f1bb26a",
+      "source": "models:/m-68e483db3a89429e9dccf16f592a4543",
+      "status": "READY",
+      "params": {
+        "C": "0.048164079340684084",
+        "class_weight": "None",
+        "random_state": "42",
+        "hpo_trial": "14",
+        "decision_threshold_baseline": "0.3182",
+        "decision_threshold_cost": "0.16666666666666666"
+      },
+      "raw_data_md5": null
+    }
+  },
+  "metric_comparison": {
+    "champion_v13": {
+      "roc_auc": {
+        "logged": 0.809404761904762,
+        "recalculated": 0.8026190476190477,
+        "delta": -0.006785714285714284
+      },
+      "average_precision": {
+        "logged": 0.6462726014774622,
+        "recalculated": 0.6241936901561487,
+        "delta": -0.022078911321313566
+      },
+      "f1": {
+        "logged": 0.5698924731182796,
+        "recalculated": 0.5875706214689266,
+        "delta": 0.01767814835064696
+      },
+      "precision": {
+        "logged": 0.42063492063492064,
+        "recalculated": 0.4444444444444444,
+        "delta": 0.02380952380952378
+      },
+      "recall": {
+        "logged": 0.8833333333333333,
+        "recalculated": 0.8666666666666667,
+        "delta": -0.016666666666666607
+      },
+      "accuracy": {
+        "logged": 0.6,
+        "recalculated": 0.635,
+        "delta": 0.03500000000000003
+      },
+      "business_cost": {
+        "logged": 108.0,
+        "recalculated": 105.0,
+        "delta": -3.0
+      }
+    },
+    "optuna_v15": {
+      "roc_auc": {
+        "logged": 0.8075,
+        "recalculated": 0.8075,
+        "delta": 0.0
+      },
+      "average_precision": {
+        "logged": 0.6637081022191057,
+        "recalculated": 0.6637081022191057,
+        "delta": 0.0
+      },
+      "f1": {
+        "logged": 0.6438356164383562,
+        "recalculated": 0.6438356164383562,
+        "delta": 0.0
+      },
+      "precision": {
+        "logged": 0.5465116279069767,
+        "recalculated": 0.5465116279069767,
+        "delta": 0.0
+      },
+      "recall": {
+        "logged": 0.7833333333333333,
+        "recalculated": 0.7833333333333333,
+        "delta": 0.0
+      },
+      "accuracy": {
+        "logged": 0.74,
+        "recalculated": 0.74,
+        "delta": 0.0
+      },
+      "business_cost": {
+        "logged": 104.0,
+        "recalculated": 104.0,
+        "delta": 0.0
+      }
+    },
+    "optuna_v106": {
+      "roc_auc": {
+        "logged": 0.8089285714285713,
+        "recalculated": 0.8089285714285713,
+        "delta": 0.0
+      },
+      "average_precision": {
+        "logged": 0.6625198582517468,
+        "recalculated": 0.6625198582517468,
+        "delta": 0.0
+      },
+      "f1": {
+        "logged": 0.5380710659898477,
+        "recalculated": 0.5380710659898477,
+        "delta": 0.0
+      },
+      "precision": {
+        "logged": 0.38686131386861317,
+        "recalculated": 0.38686131386861317,
+        "delta": 0.0
+      },
+      "recall": {
+        "logged": 0.8833333333333333,
+        "recalculated": 0.8833333333333333,
+        "delta": 0.0
+      },
+      "accuracy": {
+        "logged": 0.545,
+        "recalculated": 0.545,
+        "delta": 0.0
+      },
+      "business_cost": {
+        "logged": 119.0,
+        "recalculated": 119.0,
+        "delta": 0.0
+      }
+    }
+  },
+  "conclusion": "Champion historical metrics differ from predictions on the current test dataset. Historical raw data fingerprints differ. The exact cause remains unverified. No historical run or registered model was modified."
+}

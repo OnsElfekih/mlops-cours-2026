@@ -89,5 +89,184 @@ Résultats des contrôles :
 Le champion v13, le challenger v14 et
 le candidat Optuna v15 restent inchangés.
 
-La nouvelle version du pipeline compile.
-Son exécution de bout en bout reste à valider.
+La version 1.0.6 a été validée de bout en bout le 20 décembre 2026.
+
+
+## Validation finale du 20 décembre 2026
+
+### Architecture
+
+- Optuna TPESampler et MedianPruner.
+- Validation croisée stratifiée à 3 plis.
+- Budget de 20 essais.
+- Maximum de 3 workers Kubernetes en parallèle.
+- Études persistées dans PostgreSQL.
+- Suivi des runs parents et enfants dans MLflow.
+- Identifiant unique et empreinte du protocole par étude.
+- Synthèse automatique du meilleur essai dans Kubeflow.
+
+### Résultats des études PostgreSQL
+
+| Étude | COMPLETE | PRUNED | FAIL | ROC-AUC CV |
+|---|---:|---:|---:|---:|
+| german-credit-hpo | 11 | 9 | 0 | 0.777646 |
+| german-credit-hpo-kfp-v1 | 15 | 5 | 0 | 0.777004 |
+| HPO 1.0.6 | 16 | 4 | 0 | 0.777154 |
+
+Total : 60 essais persistés, dont 42 COMPLETE et 18 PRUNED.
+
+Le workflow hpo-parallel-5rmjd a terminé avec succès.
+La nouvelle étude contient exactement 20 essais et
+les 20 identifiants de workers attendus.
+
+Étude finale :
+
+    german-credit-hpo-kfp-v1-b2802f1b189e4163aea1edd394cdfa8c
+
+Meilleur essai : 13.
+C = 0.046747047229191346, class_weight = balanced.
+
+Run parent MLflow :
+
+    b2802f1b189e4163aea1edd394cdfa8c
+
+Run d'évaluation :
+
+    40f9eda35f494ef4bc68f7edcdf8c894
+
+Logged Model :
+
+    m-798161d8a6c646a89342a5bd2598a992
+
+Le modèle est READY, sans modification du Model Registry.
+
+### Benchmark contrôlé
+
+Les deux méthodes utilisent le même dataset
+d'entraînement, le même estimateur, les mêmes plis,
+un seed de 42 et un budget de 20 essais.
+
+Exécution séquentielle avec un thread par méthode.
+
+| Indicateur | Grid Search | Optuna |
+|---|---:|---:|
+| Essais | 20 | 20 |
+| COMPLETE | 20 | 11 |
+| PRUNED | 0 | 9 |
+| Folds calculés | 60 | 51 |
+| Temps en secondes | 1.729003 | 1.370333 |
+| ROC-AUC CV | 0.777758491 | 0.777757413 |
+| Coût métier CV | 149 | 147.333333 |
+
+Optuna évite 9 entraînements, soit 15 % des folds,
+avec une performance CV presque identique.
+
+Le gain de temps observé est de 20.74 %.
+Il s'agit d'une mesure unique, non d'une garantie
+de gain reproductible sur d'autres exécutions.
+
+Run MLflow du benchmark :
+
+    e3a822ecd6a940d8984693954f4e15b2
+
+Prévisualisation du protocole sans entraînement :
+
+    uv run python -m hpo.benchmark
+
+Exécution explicite de nouvelles expériences :
+
+    uv run python -m hpo.benchmark --execute
+
+Ce benchmark crée des études en mémoire et conserve
+les résultats dans un nouveau dossier.
+Il ne modifie pas les études PostgreSQL historiques.
+
+### Gouvernance et traçabilité
+
+La gate du Lab 6 exige une ROC-AUC minimale de 0.70
+et un coût métier inférieur ou égal à celui du champion.
+
+Résultats recalculés sur le dataset de test actuel :
+
+| Modèle | ROC-AUC | F1 | Recall | Accuracy | Coût |
+|---|---:|---:|---:|---:|---:|
+| Champion v13 | 0.802619 | 0.587571 | 0.866667 | 0.635 | 105 |
+| Optuna v15 | 0.807500 | 0.643836 | 0.783333 | 0.740 | 104 |
+| Optuna 1.0.6 | 0.808929 | 0.538071 | 0.883333 | 0.545 | 119 |
+
+Le candidat v15 satisfait la gate de performance.
+Le modèle 1.0.6 échoue sur le coût métier.
+
+L'analyse d'équité réutilise le code du Lab 8
+au commit 8146f3f, sans merge de branches.
+
+Les trois modèles présentent des ratios d'acceptation
+inférieurs à 0.8 pour les attributs examinés.
+Certains groupes ont moins de 30 observations.
+Une revue reste nécessaire.
+
+Le champion v13 possède des métriques historiques
+différentes des métriques recalculées sur le test actuel.
+Les empreintes historiques concernent les données brutes.
+L'origine exacte de l'écart n'est pas établie.
+
+Les résultats sur le test restent exploratoires.
+Aucune équité complète ni aptitude au déploiement
+réel n'est affirmée.
+
+L'audit ne déclenche aucune promotion automatique.
+
+Alias conservés :
+
+- champion : 13
+- challenger : 14
+- optuna-candidate : 15
+
+Run MLflow de gouvernance :
+
+    696847b1e6a642ab96d57ea38cdd65b4
+
+### Rapports
+
+- reports/hpo/v106/
+- reports/hpo/benchmark/20261220-120527-d618c4d5/
+- reports/hpo/governance/
+
+### Accès aux artefacts MLflow
+
+Si le client local ne peut pas télécharger les
+artefacts via les URL présignées internes :
+
+    export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
+
+Ce réglage a permis de charger les trois modèles
+sans modifier le serveur MLflow.
+
+### Périmètre de livraison
+
+Le développement est conservé sur ext/hpo.
+
+La version v15 a été validée en ONNX et dans Docker.
+Le déploiement KServe du candidat n'a pas été effectué.
+
+La promotion réelle et l'intégration dans les branches
+partagées restent soumises à la revue du binôme.
+
+
+## Validation technique finale
+
+Date : 20 décembre 2026.
+
+- Tests spécifiques HPO : 15/15.
+- Suite complète du projet : 65/65.
+- Aucun échec.
+- Durée de la suite complète : 11.05 secondes.
+- 11 avertissements de dépréciation des dépendances.
+- Ruff : aucun problème sur les fichiers HPO livrés.
+- Compilation Kubeflow : réussie.
+- PostgreSQL, MLflow et Kubeflow : disponibles.
+- Alias du Model Registry : inchangés.
+- Aucun déploiement staging ou production effectué.
+
+Le développement individuel est validé.
+L'intégration commune reste soumise à la revue du binôme.
