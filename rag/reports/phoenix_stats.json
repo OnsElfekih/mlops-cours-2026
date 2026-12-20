@@ -1,0 +1,9 @@
+{
+  "rag_requests": 11,
+  "llm_calls": 11,
+  "tokens_in": 14741,
+  "tokens_out": 808,
+  "cost_equiv_usd": 0.0027,
+  "latency_p50_s": 39.3,
+  "latency_p95_s": 53.8
+}

@@ -2,3 +2,7 @@
 __pycache__/
 # PDF du cours : distribués sur l'espace de cours, à ne pas republier dans votre fork public
 docs/*.pdf
+# Journal intermédiaire : les résultats finaux sont dans le CSV et le résumé JSON.
+reports/ragas_progress.jsonl
+# Exports locaux non expurgés : ne pas publier les identifiants des extraits.
+reports/.private/

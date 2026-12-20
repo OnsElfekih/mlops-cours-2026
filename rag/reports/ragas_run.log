@@ -1,0 +1,54 @@
+Evaluating: Quels outils utilise-t-on pour versionner les donn...
+Evaluating: Quel stockage objet S3 le cours utilise-t-il, et p...
+Evaluating: Comment désigner le modèle en production dans le r...
+Evaluating: Dans quel format MLflow 3 sérialise-t-il un modèle...
+=== Nouvelle exécution Ragas (5 questions) ===
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6006 after 0 ms: Couldn't connect to server
+Evaluating: Quels outils utilise-t-on pour versionner les donn...
+Evaluating: Quel stockage objet S3 le cours utilise-t-il, et p...
+Evaluating: Comment désigner le modèle en production dans le r...
+Evaluating: Dans quel format MLflow 3 sérialise-t-il un modèle...
+Evaluating: Quel jeu de données sert de fil rouge au cours ?...
+
+Juge : qwen3.5:4b — 5 questions × 4 métriques
+  [1] faithfulness = 1.000
+  [1] answer_relevancy = 0.665
+  [1] context_precision = 0.533
+  [1] context_recall = 0.500
+Scored 1/5: faithfulness=1.00, answer_relevancy=0.66, context_precision=0.53, context_recall=0.50
+Durée cumulée : 596.7 s
+  [2] faithfulness = 0.857
+  [2] answer_relevancy = 0.628
+  [2] context_precision = 1.000
+  [2] context_recall = 1.000
+Scored 2/5: faithfulness=0.86, answer_relevancy=0.63, context_precision=1.00, context_recall=1.00
+Durée cumulée : 1022.6 s
+  [3] faithfulness = 1.000
+  [3] answer_relevancy = 0.816
+  [3] context_precision = 0.200
+  [3] context_recall = 0.667
+Scored 3/5: faithfulness=1.00, answer_relevancy=0.82, context_precision=0.20, context_recall=0.67
+Durée cumulée : 1379.1 s
+  [4] faithfulness = 1.000
+  [4] answer_relevancy = 0.899
+  [4] context_precision = 1.000
+  [4] context_recall = 1.000
+Scored 4/5: faithfulness=1.00, answer_relevancy=0.90, context_precision=1.00, context_recall=1.00
+Durée cumulée : 1734.4 s
+  [5] faithfulness = 1.000
+  [5] answer_relevancy = 0.421
+  [5] context_precision = 0.756
+  [5] context_recall = 1.000
+Scored 5/5: faithfulness=1.00, answer_relevancy=0.42, context_precision=0.76, context_recall=1.00
+Durée cumulée : 2089.3 s
+
+=== RESULTATS RAGAS ===
+{'faithfulness': 0.971, 'answer_relevancy': 0.686, 'context_precision': 0.698, 'context_recall': 0.833}
+
+Details sauves dans rag/reports/ragas_results.csv
