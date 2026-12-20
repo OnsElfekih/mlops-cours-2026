@@ -194,15 +194,15 @@ deploymentSpec:
 
           '
         - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
-          \ *\n\ndef initialize_hpo_parent(\n    train_data: Input[Dataset], budget:\
-          \ int, folds: int, parallelism: int,\n) -> str:\n    import os\n\n    import\
-          \ mlflow\n    import optuna\n\n    from hpo.config import load_hpo, new_study_name,\
-          \ protocol, protocol_sha256\n    from hpo.search import get_storage_url\n\
-          \    from src.dataset_config import load_config\n\n    hpo = load_hpo()\n\
-          \    if (budget, folds, parallelism) != (hpo[\"n_trials\"], hpo[\"n_folds\"\
-          ], hpo[\"parallelism\"]):\n        raise ValueError(\"Configuration compil\xE9\
-          e diff\xE9rente de l'image HPO\")\n\n    os.environ[\"POSTGRES_HOST\"] =\
-          \ \"optuna-postgres.hpo.svc.cluster.local\"\n    mlflow.set_tracking_uri(\"\
+          \ *\n\ndef initialize_hpo_parent(\n    train_data: Input[Dataset],\n   \
+          \ budget: int,\n    folds: int,\n    parallelism: int,\n) -> str:\n    import\
+          \ os\n\n    import mlflow\n    import optuna\n\n    from hpo.config import\
+          \ load_hpo, new_study_name, protocol, protocol_sha256\n    from hpo.search\
+          \ import get_storage_url\n    from src.dataset_config import load_config\n\
+          \n    hpo = load_hpo()\n    if (budget, folds, parallelism) != (hpo[\"n_trials\"\
+          ], hpo[\"n_folds\"], hpo[\"parallelism\"]):\n        raise ValueError(\"\
+          Configuration compil\xE9e diff\xE9rente de l'image HPO\")\n\n    os.environ[\"\
+          POSTGRES_HOST\"] = \"optuna-postgres.hpo.svc.cluster.local\"\n    mlflow.set_tracking_uri(\"\
           http://mlflow.mlflow:5000\")\n    storage = get_storage_url(hpo)\n    if\
           \ not storage.startswith(\"postgresql\"):\n        raise ValueError(\"Le\
           \ pipeline KFP exige PostgreSQL\")\n    cfg = load_config()\n    spec =\
@@ -213,14 +213,14 @@ deploymentSpec:
           \            storage=storage,\n            load_if_exists=False,\n     \
           \       direction=spec[\"direction\"],\n        )\n        study.set_user_attr(\"\
           hpo_protocol\", spec)\n        study.set_user_attr(\"parent_run_id\", parent_id)\n\
-          \        mlflow.set_tags({\n            \"launched_by\": \"kfp-hpo\",\n\
-          \            \"hpo_role\": \"parent\",\n            \"hpo_phase\": \"initialized\"\
-          ,\n        })\n        mlflow.log_params({\n            \"hpo_workers\"\
-          : parallelism,\n            \"hpo_study\": study.study_name,\n         \
-          \   \"hpo_trials_requested\": budget,\n            \"hpo_folds\": folds,\n\
-          \            \"hpo_protocol_sha256\": protocol_sha256(spec),\n        })\n\
-          \    print(\"HPO_PARENT_CREATED=OK\", study.study_name)\n    return parent_id\n\
-          \n"
+          \        mlflow.set_tags(\n            {\n                \"launched_by\"\
+          : \"kfp-hpo\",\n                \"hpo_role\": \"parent\",\n            \
+          \    \"hpo_phase\": \"initialized\",\n            }\n        )\n       \
+          \ mlflow.log_params(\n            {\n                \"hpo_workers\": parallelism,\n\
+          \                \"hpo_study\": study.study_name,\n                \"hpo_trials_requested\"\
+          : budget,\n                \"hpo_folds\": folds,\n                \"hpo_protocol_sha256\"\
+          : protocol_sha256(spec),\n            }\n        )\n    print(\"HPO_PARENT_CREATED=OK\"\
+          , study.study_name)\n    return parent_id\n\n"
         image: localhost:5001/scoring-hpo:1.0.6
     exec-prepare-features:
       container:
@@ -276,16 +276,15 @@ deploymentSpec:
           \ *\n\ndef run_hpo_trial(\n    train_data: Input[Dataset],\n    parent_run_id:\
           \ str,\n    worker_id: int,\n    folds: int,\n    budget: int,\n) -> int:\n\
           \n    import os\n    import subprocess\n    import sys\n\n    os.environ[\"\
-          POSTGRES_HOST\"] = (\n        \"optuna-postgres.hpo.svc.cluster.local\"\n\
-          \    )\n\n    os.environ[\"MLFLOW_TRACKING_URI\"] = (\n        \"http://mlflow.mlflow:5000\"\
-          \n    )\n\n    command = [\n        sys.executable,\n        \"-m\",\n \
-          \       \"hpo.worker\",\n        \"--train-csv\",\n        train_data.path,\n\
-          \        \"--parent-run-id\",\n        parent_run_id,\n        \"--worker-id\"\
-          ,\n        str(worker_id),\n        \"--folds\",\n        str(folds),\n\
-          \        \"--budget\",\n        str(budget),\n    ]\n\n    print(\"STARTING_WORKER=\"\
-          , worker_id)\n\n    subprocess.run(\n        command,\n        check=True,\n\
-          \    )\n\n    print(\"WORKER_COMPLETED=\", worker_id)\n    return worker_id\n\
-          \n"
+          POSTGRES_HOST\"] = \"optuna-postgres.hpo.svc.cluster.local\"\n\n    os.environ[\"\
+          MLFLOW_TRACKING_URI\"] = \"http://mlflow.mlflow:5000\"\n\n    command =\
+          \ [\n        sys.executable,\n        \"-m\",\n        \"hpo.worker\",\n\
+          \        \"--train-csv\",\n        train_data.path,\n        \"--parent-run-id\"\
+          ,\n        parent_run_id,\n        \"--worker-id\",\n        str(worker_id),\n\
+          \        \"--folds\",\n        str(folds),\n        \"--budget\",\n    \
+          \    str(budget),\n    ]\n\n    print(\"STARTING_WORKER=\", worker_id)\n\
+          \n    subprocess.run(\n        command,\n        check=True,\n    )\n\n\
+          \    print(\"WORKER_COMPLETED=\", worker_id)\n    return worker_id\n\n"
         image: localhost:5001/scoring-hpo:1.0.6
         resources:
           cpuLimit: 2.0

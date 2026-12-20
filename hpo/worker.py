@@ -55,7 +55,11 @@ def main():
     def run_trial(trial):
         trial.set_user_attr("worker_id", args.worker_id)
         return tracked_objective(
-            trial, cfg, X, y, args.folds,
+            trial,
+            cfg,
+            X,
+            y,
+            args.folds,
             parent_run_id=args.parent_run_id,
             worker_id=args.worker_id,
             hpo=hpo,

@@ -36,33 +36,28 @@ def main():
     rows = []
 
     for run in runs:
-
         if run.info.status != "FINISHED":
             continue
 
-        rows.append({
-            "run_id": run.info.run_id,
-            "model": run.data.params.get("model"),
-            "C": run.data.params.get("C"),
-            "class_weight": run.data.params.get("class_weight"),
-            "decision_threshold": run.data.params.get(
-                "decision_threshold"
-            ),
-            "roc_auc": run.data.metrics.get("roc_auc"),
-            "business_cost": run.data.metrics.get("business_cost"),
-        })
+        rows.append(
+            {
+                "run_id": run.info.run_id,
+                "model": run.data.params.get("model"),
+                "C": run.data.params.get("C"),
+                "class_weight": run.data.params.get("class_weight"),
+                "decision_threshold": run.data.params.get("decision_threshold"),
+                "roc_auc": run.data.metrics.get("roc_auc"),
+                "business_cost": run.data.metrics.get("business_cost"),
+            }
+        )
 
     df = pd.DataFrame(rows)
 
-    logistic = df[
-        df["model"] == "logistic_regression"
-    ].dropna(subset=["roc_auc"])
+    logistic = df[df["model"] == "logistic_regression"].dropna(subset=["roc_auc"])
 
     assert not logistic.empty
 
-    best_grid = logistic.loc[
-        logistic["roc_auc"].idxmax()
-    ]
+    best_grid = logistic.loc[logistic["roc_auc"].idxmax()]
 
     candidate = client.get_run(args.candidate_run_id)
     baseline = client.get_run(args.baseline_run_id)
@@ -83,19 +78,18 @@ def main():
     comparison = []
 
     for metric in metrics:
-
         base = baseline.data.metrics[metric]
 
-        tuned = candidate.data.metrics[
-            f"test_fixed_{metric}"
-        ]
+        tuned = candidate.data.metrics[f"test_fixed_{metric}"]
 
-        comparison.append({
-            "metric": metric,
-            "baseline": base,
-            "optuna": tuned,
-            "delta": tuned - base,
-        })
+        comparison.append(
+            {
+                "metric": metric,
+                "baseline": base,
+                "optuna": tuned,
+                "delta": tuned - base,
+            }
+        )
 
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -122,9 +116,7 @@ def main():
         },
         "baseline_run_id": baseline.info.run_id,
         "candidate_run_id": candidate.info.run_id,
-        "comparison_protocol": (
-            "Historical exploratory comparison on test metrics"
-        ),
+        "comparison_protocol": ("Historical exploratory comparison on test metrics"),
         "controlled_cv_comparison": False,
     }
 

@@ -18,7 +18,10 @@ HPO = load_hpo()
     install_kfp_package=False,
 )
 def initialize_hpo_parent(
-    train_data: Input[Dataset], budget: int, folds: int, parallelism: int,
+    train_data: Input[Dataset],
+    budget: int,
+    folds: int,
+    parallelism: int,
 ) -> str:
     import os
 
@@ -52,18 +55,22 @@ def initialize_hpo_parent(
         )
         study.set_user_attr("hpo_protocol", spec)
         study.set_user_attr("parent_run_id", parent_id)
-        mlflow.set_tags({
-            "launched_by": "kfp-hpo",
-            "hpo_role": "parent",
-            "hpo_phase": "initialized",
-        })
-        mlflow.log_params({
-            "hpo_workers": parallelism,
-            "hpo_study": study.study_name,
-            "hpo_trials_requested": budget,
-            "hpo_folds": folds,
-            "hpo_protocol_sha256": protocol_sha256(spec),
-        })
+        mlflow.set_tags(
+            {
+                "launched_by": "kfp-hpo",
+                "hpo_role": "parent",
+                "hpo_phase": "initialized",
+            }
+        )
+        mlflow.log_params(
+            {
+                "hpo_workers": parallelism,
+                "hpo_study": study.study_name,
+                "hpo_trials_requested": budget,
+                "hpo_folds": folds,
+                "hpo_protocol_sha256": protocol_sha256(spec),
+            }
+        )
     print("HPO_PARENT_CREATED=OK", study.study_name)
     return parent_id
 
@@ -84,13 +91,9 @@ def run_hpo_trial(
     import subprocess
     import sys
 
-    os.environ["POSTGRES_HOST"] = (
-        "optuna-postgres.hpo.svc.cluster.local"
-    )
+    os.environ["POSTGRES_HOST"] = "optuna-postgres.hpo.svc.cluster.local"
 
-    os.environ["MLFLOW_TRACKING_URI"] = (
-        "http://mlflow.mlflow:5000"
-    )
+    os.environ["MLFLOW_TRACKING_URI"] = "http://mlflow.mlflow:5000"
 
     command = [
         sys.executable,
@@ -165,9 +168,7 @@ def hpo_pipeline():
 
     # 1. Ingestion
     ingest = ingest_data()
-    ingest.set_caching_options(
-        enable_caching=False
-    )
+    ingest.set_caching_options(enable_caching=False)
 
     # 2. Validation
     validate = validate_data(
@@ -191,9 +192,7 @@ def hpo_pipeline():
 
     parent.after(prepare)
 
-    parent.set_caching_options(
-        enable_caching=False
-    )
+    parent.set_caching_options(enable_caching=False)
 
     kubernetes.use_secret_as_env(
         parent,
@@ -210,7 +209,6 @@ def hpo_pipeline():
         items=list(range(HPO["n_trials"])),
         parallelism=HPO["parallelism"],
     ) as worker_id:
-
         trial = run_hpo_trial(
             train_data=prepare.outputs["train_data"],
             parent_run_id=parent.output,
@@ -235,10 +233,7 @@ def hpo_pipeline():
         trial.set_memory_request("512Mi")
         trial.set_memory_limit("2Gi")
 
-        trial.set_caching_options(
-            enable_caching=False
-        )
-
+        trial.set_caching_options(enable_caching=False)
 
     summary = summarize_hpo(
         parent_run_id=parent.output,
@@ -258,7 +253,6 @@ def hpo_pipeline():
 
 
 if __name__ == "__main__":
-
     compiler.Compiler().compile(
         pipeline_func=hpo_pipeline,
         package_path="hpo/kfp_pipeline.yaml",
