@@ -1,0 +1,537 @@
+# PIPELINE DEFINITION
+# Name: hpo-parallel
+# Description: Optuna parallel HPO with PostgreSQL and MLflow
+components:
+  comp-for-loop-2:
+    dag:
+      outputs:
+        parameters:
+          pipelinechannel--run-hpo-trial-Output:
+            valueFromParameter:
+              outputParameterKey: Output
+              producerSubtask: run-hpo-trial
+      tasks:
+        run-hpo-trial:
+          cachingOptions: {}
+          componentRef:
+            name: comp-run-hpo-trial
+          inputs:
+            artifacts:
+              train_data:
+                componentInputArtifact: pipelinechannel--prepare-features-train_data
+            parameters:
+              budget:
+                runtimeValue:
+                  constant: 20.0
+              folds:
+                runtimeValue:
+                  constant: 3.0
+              parent_run_id:
+                componentInputParameter: pipelinechannel--initialize-hpo-parent-Output
+              worker_id:
+                componentInputParameter: pipelinechannel--loop-item-param-1
+          taskInfo:
+            name: run-hpo-trial
+    inputDefinitions:
+      artifacts:
+        pipelinechannel--prepare-features-train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        pipelinechannel--initialize-hpo-parent-Output:
+          parameterType: STRING
+        pipelinechannel--loop-item-param-1:
+          parameterType: NUMBER_INTEGER
+    outputDefinitions:
+      parameters:
+        pipelinechannel--run-hpo-trial-Output:
+          parameterType: LIST
+  comp-ingest-data:
+    executorLabel: exec-ingest-data
+    outputDefinitions:
+      artifacts:
+        raw_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+  comp-initialize-hpo-parent:
+    executorLabel: exec-initialize-hpo-parent
+    inputDefinitions:
+      artifacts:
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        budget:
+          parameterType: NUMBER_INTEGER
+        folds:
+          parameterType: NUMBER_INTEGER
+        parallelism:
+          parameterType: NUMBER_INTEGER
+    outputDefinitions:
+      parameters:
+        Output:
+          parameterType: STRING
+  comp-prepare-features:
+    executorLabel: exec-prepare-features
+    inputDefinitions:
+      artifacts:
+        raw_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+    outputDefinitions:
+      artifacts:
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+  comp-run-hpo-trial:
+    executorLabel: exec-run-hpo-trial
+    inputDefinitions:
+      artifacts:
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        budget:
+          parameterType: NUMBER_INTEGER
+        folds:
+          parameterType: NUMBER_INTEGER
+        parent_run_id:
+          parameterType: STRING
+        worker_id:
+          parameterType: NUMBER_INTEGER
+    outputDefinitions:
+      parameters:
+        Output:
+          parameterType: NUMBER_INTEGER
+  comp-summarize-hpo:
+    executorLabel: exec-summarize-hpo
+    inputDefinitions:
+      parameters:
+        budget:
+          parameterType: NUMBER_INTEGER
+        completed_workers:
+          parameterType: LIST
+        parent_run_id:
+          parameterType: STRING
+  comp-validate-data:
+    executorLabel: exec-validate-data
+    inputDefinitions:
+      artifacts:
+        raw_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+    outputDefinitions:
+      artifacts:
+        checks:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+        html:
+          artifactType:
+            schemaTitle: system.HTML
+            schemaVersion: 0.0.1
+        report:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+deploymentSpec:
+  executors:
+    exec-ingest-data:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - ingest_data
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef ingest_data(raw_data: Output[Dataset]) -> None:\n    \"\"\"Stage\
+          \ \xAB download \xBB : python -m src.download produit le fichier brut.\"\
+          \"\"\n    import pandas as pd\n\n    from pipelines.stage import run_stage\n\
+          \    from src.dataset_config import load_config\n    from src.train import\
+          \ file_md5\n\n    cfg = load_config()\n    run_stage(\"src.download\", outputs={cfg.raw_path:\
+          \ raw_data.path})\n    raw_data.metadata[\"dataset\"] = cfg.name\n    raw_data.metadata[\"\
+          rows\"] = len(pd.read_csv(raw_data.path))\n    raw_data.metadata[\"md5\"\
+          ] = file_md5(raw_data.path)  # le m\xEAme hash que dans dvc.lock\n\n"
+        image: localhost:5001/scoring-pipeline:1.4.0
+    exec-initialize-hpo-parent:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - initialize_hpo_parent
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef initialize_hpo_parent(\n    train_data: Input[Dataset],\n   \
+          \ budget: int,\n    folds: int,\n    parallelism: int,\n) -> str:\n    import\
+          \ os\n\n    import mlflow\n    import optuna\n\n    from hpo.config import\
+          \ load_hpo, new_study_name, protocol, protocol_sha256\n    from hpo.search\
+          \ import get_storage_url\n    from src.dataset_config import load_config\n\
+          \n    hpo = load_hpo()\n    if (budget, folds, parallelism) != (hpo[\"n_trials\"\
+          ], hpo[\"n_folds\"], hpo[\"parallelism\"]):\n        raise ValueError(\"\
+          Configuration compil\xE9e diff\xE9rente de l'image HPO\")\n\n    os.environ[\"\
+          POSTGRES_HOST\"] = \"optuna-postgres.hpo.svc.cluster.local\"\n    mlflow.set_tracking_uri(\"\
+          http://mlflow.mlflow:5000\")\n    storage = get_storage_url(hpo)\n    if\
+          \ not storage.startswith(\"postgresql\"):\n        raise ValueError(\"Le\
+          \ pipeline KFP exige PostgreSQL\")\n    cfg = load_config()\n    spec =\
+          \ protocol(hpo, cfg, train_data.path, folds, budget)\n\n    mlflow.set_experiment(\"\
+          scoring\")\n    with mlflow.start_run(run_name=\"kfp-hpo-parallel-parent\"\
+          ) as run:\n        parent_id = run.info.run_id\n        study = optuna.create_study(\n\
+          \            study_name=new_study_name(hpo[\"study_name\"], parent_id),\n\
+          \            storage=storage,\n            load_if_exists=False,\n     \
+          \       direction=spec[\"direction\"],\n        )\n        study.set_user_attr(\"\
+          hpo_protocol\", spec)\n        study.set_user_attr(\"parent_run_id\", parent_id)\n\
+          \        mlflow.set_tags(\n            {\n                \"launched_by\"\
+          : \"kfp-hpo\",\n                \"hpo_role\": \"parent\",\n            \
+          \    \"hpo_phase\": \"initialized\",\n            }\n        )\n       \
+          \ mlflow.log_params(\n            {\n                \"hpo_workers\": parallelism,\n\
+          \                \"hpo_study\": study.study_name,\n                \"hpo_trials_requested\"\
+          : budget,\n                \"hpo_folds\": folds,\n                \"hpo_protocol_sha256\"\
+          : protocol_sha256(spec),\n            }\n        )\n    print(\"HPO_PARENT_CREATED=OK\"\
+          , study.study_name)\n    return parent_id\n\n"
+        image: localhost:5001/scoring-hpo:1.0.6
+    exec-prepare-features:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - prepare_features
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef prepare_features(\n    raw_data: Input[Dataset],\n    train_data:\
+          \ Output[Dataset],\n    test_data: Output[Dataset],\n) -> None:\n    \"\"\
+          \"Stage \xAB prepare \xBB : python -m src.prepare (split stratifi\xE9 d\xE9\
+          crit par dataset.yaml).\"\"\"\n    import pandas as pd\n\n    from pipelines.stage\
+          \ import run_stage\n    from src.dataset_config import load_config\n   \
+          \ from src.train import TEST_CSV, TRAIN_CSV\n\n    cfg = load_config()\n\
+          \    run_stage(\n        \"src.prepare\",\n        inputs={cfg.raw_path:\
+          \ raw_data.path},\n        outputs={str(TRAIN_CSV): train_data.path, str(TEST_CSV):\
+          \ test_data.path},\n    )\n    for split in (train_data, test_data):\n \
+          \       y = cfg.encode_target(pd.read_csv(split.path)[cfg.target])\n   \
+          \     split.metadata[\"rows\"] = len(y)\n        split.metadata[\"positive_rate\"\
+          ] = round(float(y.mean()), 4)\n\n"
+        image: localhost:5001/scoring-pipeline:1.4.0
+    exec-run-hpo-trial:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - run_hpo_trial
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef run_hpo_trial(\n    train_data: Input[Dataset],\n    parent_run_id:\
+          \ str,\n    worker_id: int,\n    folds: int,\n    budget: int,\n) -> int:\n\
+          \n    import os\n    import subprocess\n    import sys\n\n    os.environ[\"\
+          POSTGRES_HOST\"] = \"optuna-postgres.hpo.svc.cluster.local\"\n\n    os.environ[\"\
+          MLFLOW_TRACKING_URI\"] = \"http://mlflow.mlflow:5000\"\n\n    command =\
+          \ [\n        sys.executable,\n        \"-m\",\n        \"hpo.worker\",\n\
+          \        \"--train-csv\",\n        train_data.path,\n        \"--parent-run-id\"\
+          ,\n        parent_run_id,\n        \"--worker-id\",\n        str(worker_id),\n\
+          \        \"--folds\",\n        str(folds),\n        \"--budget\",\n    \
+          \    str(budget),\n    ]\n\n    print(\"STARTING_WORKER=\", worker_id)\n\
+          \n    subprocess.run(\n        command,\n        check=True,\n    )\n\n\
+          \    print(\"WORKER_COMPLETED=\", worker_id)\n    return worker_id\n\n"
+        image: localhost:5001/scoring-hpo:1.0.6
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 2.147483648
+          memoryRequest: 0.536870912
+          resourceCpuLimit: '2'
+          resourceCpuRequest: 500m
+          resourceMemoryLimit: 2Gi
+          resourceMemoryRequest: 512Mi
+    exec-summarize-hpo:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - summarize_hpo
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef summarize_hpo(parent_run_id: str, completed_workers: list[int],\
+          \ budget: int):\n    import os\n    from collections import Counter\n\n\
+          \    import mlflow\n    import optuna\n\n    from hpo.config import load_hpo\n\
+          \    from hpo.search import get_storage_url\n\n    os.environ[\"POSTGRES_HOST\"\
+          ] = \"optuna-postgres.hpo.svc.cluster.local\"\n    mlflow.set_tracking_uri(\"\
+          http://mlflow.mlflow:5000\")\n    client = mlflow.MlflowClient()\n    parent\
+          \ = client.get_run(parent_run_id)\n    study = optuna.load_study(\n    \
+          \    study_name=parent.data.params[\"hpo_study\"],\n        storage=get_storage_url(load_hpo()),\n\
+          \    )\n    counts = Counter(t.state.name for t in study.trials)\n    if\
+          \ sorted(completed_workers) != list(range(budget)) or len(study.trials)\
+          \ != budget:\n        raise ValueError(\"Nombre de workers ou d'essais diff\xE9\
+          rent du budget\")\n    worker_ids = [t.user_attrs.get(\"worker_id\") for\
+          \ t in study.trials]\n    if any(type(i) is not int for i in worker_ids)\
+          \ or sorted(worker_ids) != list(range(budget)):\n        raise ValueError(\"\
+          Identifiants workers incoh\xE9rents dans Optuna\")\n    if counts[\"COMPLETE\"\
+          ] + counts[\"PRUNED\"] != budget or not counts[\"COMPLETE\"]:\n        raise\
+          \ ValueError(\"\xC9tude incompl\xE8te ou sans essai COMPLETE\")\n    best\
+          \ = study.best_trial\n    client.log_metric(parent_run_id, \"hpo_best_cv_score\"\
+          , best.value)\n    for state in (\"COMPLETE\", \"PRUNED\", \"FAIL\"):\n\
+          \        client.log_metric(parent_run_id, f\"hpo_{state.lower()}\", counts[state])\n\
+          \    client.log_param(parent_run_id, \"hpo_best_trial\", best.number)\n\
+          \    for key, value in best.params.items():\n        client.log_param(parent_run_id,\
+          \ f\"hpo_best_{key}\", str(value))\n    client.set_tag(parent_run_id, \"\
+          hpo_phase\", \"complete\")\n    print(\"HPO_SUMMARY=OK\", study.study_name,\
+          \ best.number, best.value)\n\n"
+        image: localhost:5001/scoring-hpo:1.0.6
+    exec-validate-data:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - validate_data
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef validate_data(\n    raw_data: Input[Dataset],\n    report: Output[Artifact],\n\
+          \    html: Output[HTML],\n    checks: Output[Metrics],\n) -> None:\n   \
+          \ \"\"\"Gate : suite Great Expectations ; un \xE9chec arr\xEAte le run.\"\
+          \"\"\n    import json\n    from pathlib import Path\n\n    from pipelines.stage\
+          \ import run_stage\n    from src.dataset_config import load_config\n   \
+          \ from src.validate_data import REPORT_HTML, REPORT_JSON\n\n    cfg = load_config()\n\
+          \    run_stage(\n        \"src.validate_data\",\n        inputs={cfg.raw_path:\
+          \ raw_data.path},\n        outputs={str(REPORT_JSON): report.path, str(REPORT_HTML):\
+          \ html.path},\n    )\n    summary = json.loads(Path(report.path).read_text())\n\
+          \    for name in (\"n_checks\", \"n_failed\", \"rows\", \"positive_rate\"\
+          ):\n        checks.log_metric(name, summary[name])\n\n"
+        image: localhost:5001/scoring-pipeline:1.4.0
+pipelineInfo:
+  description: Optuna parallel HPO with PostgreSQL and MLflow
+  name: hpo-parallel
+root:
+  dag:
+    tasks:
+      for-loop-2:
+        componentRef:
+          name: comp-for-loop-2
+        dependentTasks:
+        - initialize-hpo-parent
+        - prepare-features
+        inputs:
+          artifacts:
+            pipelinechannel--prepare-features-train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: prepare-features
+          parameters:
+            pipelinechannel--initialize-hpo-parent-Output:
+              taskOutputParameter:
+                outputParameterKey: Output
+                producerTask: initialize-hpo-parent
+        iteratorPolicy:
+          parallelismLimit: 3
+        parameterIterator:
+          itemInput: pipelinechannel--loop-item-param-1
+          items:
+            raw: '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+              19]'
+        taskInfo:
+          name: for-loop-2
+      ingest-data:
+        cachingOptions: {}
+        componentRef:
+          name: comp-ingest-data
+        taskInfo:
+          name: ingest-data
+      initialize-hpo-parent:
+        cachingOptions: {}
+        componentRef:
+          name: comp-initialize-hpo-parent
+        dependentTasks:
+        - prepare-features
+        inputs:
+          artifacts:
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: prepare-features
+          parameters:
+            budget:
+              runtimeValue:
+                constant: 20.0
+            folds:
+              runtimeValue:
+                constant: 3.0
+            parallelism:
+              runtimeValue:
+                constant: 3.0
+        taskInfo:
+          name: initialize-hpo-parent
+      prepare-features:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-prepare-features
+        dependentTasks:
+        - ingest-data
+        - validate-data
+        inputs:
+          artifacts:
+            raw_data:
+              taskOutputArtifact:
+                outputArtifactKey: raw_data
+                producerTask: ingest-data
+        taskInfo:
+          name: prepare-features
+      summarize-hpo:
+        cachingOptions: {}
+        componentRef:
+          name: comp-summarize-hpo
+        dependentTasks:
+        - for-loop-2
+        - initialize-hpo-parent
+        inputs:
+          parameters:
+            budget:
+              runtimeValue:
+                constant: 20.0
+            completed_workers:
+              taskOutputParameter:
+                outputParameterKey: pipelinechannel--run-hpo-trial-Output
+                producerTask: for-loop-2
+            parent_run_id:
+              taskOutputParameter:
+                outputParameterKey: Output
+                producerTask: initialize-hpo-parent
+        taskInfo:
+          name: summarize-hpo
+      validate-data:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-validate-data
+        dependentTasks:
+        - ingest-data
+        inputs:
+          artifacts:
+            raw_data:
+              taskOutputArtifact:
+                outputArtifactKey: raw_data
+                producerTask: ingest-data
+        taskInfo:
+          name: validate-data
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.17.0
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-initialize-hpo-parent:
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: POSTGRES_USER
+              secretKey: POSTGRES_USER
+            - envVar: POSTGRES_PASSWORD
+              secretKey: POSTGRES_PASSWORD
+            - envVar: POSTGRES_DB
+              secretKey: POSTGRES_DB
+            optional: false
+            secretName: optuna-postgres-auth
+            secretNameParameter:
+              runtimeValue:
+                constant: optuna-postgres-auth
+        exec-run-hpo-trial:
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: POSTGRES_USER
+              secretKey: POSTGRES_USER
+            - envVar: POSTGRES_PASSWORD
+              secretKey: POSTGRES_PASSWORD
+            - envVar: POSTGRES_DB
+              secretKey: POSTGRES_DB
+            optional: false
+            secretName: optuna-postgres-auth
+            secretNameParameter:
+              runtimeValue:
+                constant: optuna-postgres-auth
+        exec-summarize-hpo:
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: POSTGRES_USER
+              secretKey: POSTGRES_USER
+            - envVar: POSTGRES_PASSWORD
+              secretKey: POSTGRES_PASSWORD
+            - envVar: POSTGRES_DB
+              secretKey: POSTGRES_DB
+            optional: false
+            secretName: optuna-postgres-auth
+            secretNameParameter:
+              runtimeValue:
+                constant: optuna-postgres-auth

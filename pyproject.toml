@@ -41,6 +41,7 @@ dependencies = [
   "numba>=0.61",              # dépendance de shap : éviter un vieux numba à compiler
   "scipy>=1.14",              # tests de drift (KS, Wasserstein) au Lab 3
   "modelscan>=0.8.8,<0.9",
+  "optuna>=4.8,<5",
 ]
 
 [dependency-groups]

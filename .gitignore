@@ -66,3 +66,8 @@ dist/
 
 # Log MLflow local créé sans URI de tracking
 mlflow.log
+
+# Extension Optuna
+reports/hpo/*.db
+reports/hpo/*.db-*
+hpo/*.bak

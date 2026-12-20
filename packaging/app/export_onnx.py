@@ -22,7 +22,17 @@ from src.dataset_config import load_config  # noqa: E402
 
 MODEL_NAME = os.getenv("MODEL_NAME", "scoring-model")
 MODEL_ALIAS = os.getenv("MODEL_ALIAS", "champion")
-MODEL_DIR = ROOT / "packaging" / "model"
+MODEL_DIR = Path(
+    os.getenv(
+        "MODEL_OUTPUT_DIR",
+        str(ROOT / "packaging" / "model"),
+    )
+)
+
+if not MODEL_DIR.is_absolute():
+    MODEL_DIR = ROOT / MODEL_DIR
+
+MODEL_DIR = MODEL_DIR.resolve()
 TARGET_OPSET = 17
 
 cfg = load_config(ROOT / "dataset.yaml")
@@ -72,10 +82,12 @@ onnx_model = to_onnx(
 
 
 def decision_threshold() -> tuple[float, str]:
-    logged = client.get_run(mv.run_id).data.params.get("decision_threshold")
+    params = client.get_run(mv.run_id).data.params
 
-    if logged is not None:
-        return float(logged), "param decision_threshold du run"
+    # Priorité au seuil retenu ; compatibilité avec le candidat historique v15.
+    for key in ("decision_threshold", "decision_threshold_baseline"):
+        if key in params:
+            return float(params[key]), f"param {key} du run"
 
     k = 1.0
     if getattr(model.steps[-1][1], "class_weight", None) == "balanced":
@@ -111,7 +123,7 @@ metadata = {
 (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False))
 
 size_kb = onnx_path.stat().st_size / 1024
-print(f"ONNX exported: {size_kb:.1f} kB -> {onnx_path.relative_to(ROOT)}")
+print(f"ONNX exported: {size_kb:.1f} kB -> {onnx_path}")
 print(
     f"Inputs: {len(cfg.numeric)} numeric + {len(cfg.categorical)} categorical "
     f"· threshold={threshold:.3f} ({threshold_source})"

@@ -1,0 +1,61 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hpo-connection-test
+  namespace: hpo
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: optuna
+          image: localhost:5001/scoring-hpo:1.0.6
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+          args:
+            - |
+              import os
+              import optuna
+              from sqlalchemy.engine import URL
+
+              url = URL.create(
+                  "postgresql+psycopg",
+                  username=os.environ["POSTGRES_USER"],
+                  password=os.environ["POSTGRES_PASSWORD"],
+                  host=os.environ["POSTGRES_HOST"],
+                  port=5432,
+                  database=os.environ["POSTGRES_DB"],
+              )
+
+              study = optuna.create_study(
+                  study_name="hpo-k8s-connection-test",
+                  storage=url.render_as_string(hide_password=False),
+                  load_if_exists=True,
+                  direction="maximize",
+              )
+
+              restored = optuna.load_study(
+                  study_name="hpo-k8s-connection-test",
+                  storage=url.render_as_string(hide_password=False),
+              )
+
+              assert study.study_name == restored.study_name
+              print("POSTGRESQL_CONNECTION=OK")
+              print("OPTUNA_STUDY_PERSISTENCE=OK")
+              print("STUDY_NAME=", restored.study_name)
+          envFrom:
+            - secretRef:
+                name: optuna-postgres-auth
+          env:
+            - name: POSTGRES_HOST
+              value: optuna-postgres.hpo.svc.cluster.local
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
