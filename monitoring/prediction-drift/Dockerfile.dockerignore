@@ -1,0 +1,9 @@
+# Fichier : monitoring/prediction-drift/Dockerfile.dockerignore
+# Liste blanche du contexte de build : jamais .env ni data/.
+*
+!dataset.yaml
+!monitoring/prediction-drift/requirements.txt
+!monitoring/prediction-drift/pred_drift.py
+!monitoring/prediction-drift/job.py
+!monitoring/prediction-drift/config.yaml
+!monitoring/prediction-drift/baseline.json

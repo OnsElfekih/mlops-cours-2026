@@ -1,0 +1,20 @@
+# =============================================================================
+# Fichier : monitoring/prediction-drift/config.yaml
+# Extension drift-predictions : fenêtres et seuils, versionnés (rien en dur dans le code).
+# Le coût métier (FN, FP) et la métrique primaire viennent de dataset.yaml.
+# =============================================================================
+
+# Drift des prédictions : ce que le modèle RÉPOND, sans attendre les labels.
+score_drift:
+  window_minutes: 60          # fenêtre glissante comparée à la référence
+  min_rows: 300               # en dessous, le test n'est pas fiable : statut « insufficient »
+  psi_bins: 10                # déciles de la distribution des scores de référence
+  psi_threshold: 0.25         # même échelle qu'au Lab 7 (< 0,1 stable, > 0,25 dérive)
+  decision_rate_max_shift: 0.15   # écart absolu toléré sur le taux de refus (15 points)
+
+# Vérité terrain différée : ce que le modèle VAUT, quand les labels arrivent.
+ground_truth:
+  window_hours: 24            # prédictions rapprochées de leurs labels sur cette fenêtre
+  min_labels: 200             # en dessous, AUC et coût ne sont pas calculés
+  auc_drop_max: 0.05          # baisse d'AUC tolérée par rapport à la référence
+  cost_increase_max: 0.20     # hausse relative tolérée du coût moyen par décision

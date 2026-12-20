@@ -18,6 +18,8 @@ import json
 import logging
 import os
 import sys
+import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -170,6 +172,9 @@ class PredictRequest(BaseModel):
 class Prediction(BaseModel):
     probability: float  # probabilité de la classe positive (target.positive_class)
     prediction: int  # 1 si probability >= threshold, sinon 0
+    # Extension drift-predictions : identifiant unique, repris dans le journal ; il sert à
+    # rapprocher la vérité terrain qui arrive plus tard (défaut de paiement constaté).
+    prediction_id: str
 
 
 class PredictResponse(BaseModel):
@@ -209,8 +214,10 @@ def score(rows: list[dict[str, Any]]) -> np.ndarray:
     return proba[:, 1]
 
 
-def observe(rows: list[dict[str, Any]], proba: np.ndarray, decisions: list[int]) -> None:
-    """Lab 7 : métriques métier + journal JSON des prédictions."""
+def observe(
+    rows: list[dict[str, Any]], proba: np.ndarray, decisions: list[int], ids: list[str]
+) -> None:
+    """Lab 7 : métriques métier + journal JSON des prédictions (identifiant, horodatage)."""
     for outcome in (0, 1):
         n = decisions.count(outcome)
         if n:
@@ -221,11 +228,14 @@ def observe(rows: list[dict[str, Any]], proba: np.ndarray, decisions: list[int])
         for row, outcome in zip(rows, decisions, strict=True):
             GROUP_PREDICTIONS.labels(s.column, group_of(s, row[s.column]), str(outcome)).inc()
     if LOG_PREDICTIONS:
-        for row, p, outcome in zip(rows, proba, decisions, strict=True):
+        ts = datetime.now(UTC).isoformat(timespec="milliseconds")
+        for row, p, outcome, pid in zip(rows, proba, decisions, ids, strict=True):
             prediction_log.info(
                 json.dumps(
                     {
                         "event": "prediction",
+                        "prediction_id": pid,
+                        "ts": ts,
                         "model_version": MODEL_VERSION,
                         "api_version": API_VERSION,
                         "probability": round(float(p), 6),
@@ -278,13 +288,14 @@ def predict(req: PredictRequest):
         except Exception as e:
             raise HTTPException(500, str(e)) from e
         decisions = [int(p >= THRESHOLD) for p in proba]
-        observe(rows, proba, decisions)
+        ids = [uuid.uuid4().hex for _ in rows]
+        observe(rows, proba, decisions, ids)
         return PredictResponse(
             model_version=MODEL_VERSION,
             positive_class=str(cfg.positive_class),
             threshold=THRESHOLD,
             predictions=[
-                Prediction(probability=float(p), prediction=d)
-                for p, d in zip(proba, decisions, strict=True)
+                Prediction(probability=float(p), prediction=d, prediction_id=i)
+                for p, d, i in zip(proba, decisions, ids, strict=True)
             ],
         )
