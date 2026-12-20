@@ -37,13 +37,16 @@ def load_settings(path: str | Path = HERE / "config.yaml") -> dict[str, Any]:
 
 
 # --- 1. Journal des prédictions --------------------------------------------------------
-def read_prediction_log(lines: Iterable[str]) -> pd.DataFrame:
+def read_prediction_log(lines: Iterable[str], strict: bool = True) -> pd.DataFrame:
     """Lignes JSON du journal -> DataFrame (une ligne par prédiction).
 
     Les lignes qui ne sont pas des prédictions (autres journaux du conteneur) sont
     ignorées ; une prédiction sans un champ obligatoire est une erreur : sans identifiant,
-    la vérité terrain ne peut plus être rapprochée.
+    la vérité terrain ne peut plus être rapprochée. strict=False (job en production)
+    écarte ces lignes au lieu d'échouer (API d'avant l'extension) ; df.attrs["invalid"]
+    les compte.
     """
+    invalid = 0
     records = []
     for line in lines:
         line = line.strip()
@@ -57,13 +60,18 @@ def read_prediction_log(lines: Iterable[str]) -> pd.DataFrame:
             continue
         missing = [c for c in LOG_COLUMNS if c not in rec]
         if missing:
-            raise ValueError(f"prédiction journalisée sans {missing} : {line[:120]}")
+            if strict:
+                raise ValueError(f"prédiction journalisée sans {missing} : {line[:120]}")
+            invalid += 1
+            continue
         records.append({c: rec[c] for c in LOG_COLUMNS} | {"features": rec.get("features", {})})
     df = pd.DataFrame(records, columns=[*LOG_COLUMNS, "features"])
     df["ts"] = pd.to_datetime(df["ts"], utc=True)
     df["probability"] = df["probability"].astype(float)
     df["prediction"] = df["prediction"].astype(int)
-    return df.drop_duplicates("prediction_id", keep="last").reset_index(drop=True)
+    df = df.drop_duplicates("prediction_id", keep="last").reset_index(drop=True)
+    df.attrs["invalid"] = invalid
+    return df
 
 
 # --- 2. Drift des prédictions (sans labels) ---------------------------------------------
