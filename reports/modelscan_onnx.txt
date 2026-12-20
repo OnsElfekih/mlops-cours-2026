@@ -1,10 +1,10 @@
-No settings file detected at /home/onselfekih/Bureau/MLOps/mlops-cours-2026/modelscan-settings.toml. Using defaults.
+No settings file detected at /home/user/Bureau/MLOps/mlops-cours-2026/modelscan-settings.toml. Using defaults. 
 
 
 --- Summary ---
 
  No issues found! 🎉
 
---- Skipped ---
+--- Skipped --- 
 
 Total skipped: 1 - run with --show-skipped to see the full list.
