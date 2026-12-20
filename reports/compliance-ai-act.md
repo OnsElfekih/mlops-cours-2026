@@ -52,7 +52,7 @@ Système : API de scoring FastAPI (modèle ONNX), servie par l'InferenceService 
 | Fichier | Ce qu'il prouve |
 |---|---|
 | `reports/trivy_full.txt`, `reports/trivy_critical.txt` | Vulnérabilités de l'image du Lab 4 (`python:3.12-slim`) : 247 au total côté Debian dont 51 HIGH, 0 CRITICAL, plus 6 dans les paquets Python ; une seule HIGH corrigeable aujourd'hui. |
-| `reports/trivy_distroless.txt` | Vulnérabilités HIGH/CRITICAL de l'image durcie `scoring-api:distroless` (base DHI Python 3.12), à comparer à la ligne précédente. |
+| `reports/trivy_distroless.txt` | L'image durcie `scoring-api:distroless` (base DHI Python 3.12) passe de 51 à 19 CVE HIGH (18 Debian, 1 `setuptools` corrigeable), 0 CRITICAL. |
 | `packaging/Dockerfile.distroless` (+ `.dockerignore`) | Image reproductible : Python 3.12, utilisateur `65532:65532`, sans shell ni gestionnaire de paquets, liste blanche des fichiers copiés (aucun secret, aucune donnée). |
 | `reports/modelscan_pickle.txt`, `reports/modelscan_pickle.json`, `reports/modelscan_onnx.txt` | Le pickle piégé est détecté (CRITICAL, `posix.system`) ; l'ONNX servi n'exécute aucun code ; codes retour 0 / 1 / 3 interprétés pour la CI. |
 | `reports/fairness_baseline.txt`, `.json` | Métriques par groupe pour chaque attribut sensible au seuil réel (0,3182) du champion v14, intervalles de confiance, règle des 4/5, petits groupes signalés. |

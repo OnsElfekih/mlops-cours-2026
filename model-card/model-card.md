@@ -278,9 +278,14 @@ Avant tout usage réel :
   `reports/trivy_critical.txt`) ; une seule HIGH a un correctif publié. L'image durcie
   `scoring-api:distroless` (`packaging/Dockerfile.distroless`, base
   `dhi.io/python:3.12-debian13`, Python 3.12, utilisateur `65532:65532`, sans shell ni
-  gestionnaire de paquets) ramène ce total à celui de `reports/trivy_distroless.txt`
-  (voir section 3 du rapport de conformité). Base de vulnérabilités Trivy 0.75.0 du
-  2026-11-23 (cache local, la mise à jour a échoué faute de réseau).
+  gestionnaire de paquets) passe de **51 à 19 CVE HIGH/CRITICAL** (18 côté Debian 13, 1
+  dans les paquets Python : `setuptools` CVE-2025-47273, corrigée en 78.1.1), 0 CRITICAL
+  (`reports/trivy_distroless.txt`). L'API répond à l'identique (`/health`, `/predict`,
+  état `healthy`) ; image publiée en `localhost:5001/scoring-api:1.0.0-distroless`
+  (digest `sha256:361ba398…`). Base de vulnérabilités Trivy 0.75.0 du 2026-11-23 (cache
+  local, `--skip-db-update` : la mise à jour a échoué faute de réseau). L'ONNX de l'image
+  est l'export de la v13 (`metadata.json`) ; le champion v14 a les mêmes hyper-paramètres
+  et le même seuil.
 - **Modèle** : ModelScan détecte le pickle piégé (1 CRITICAL, `posix.system`,
   `reports/modelscan_pickle.txt`) ; l'ONNX servi n'a aucun code à exécuter (fichier ignoré
   par ModelScan, code retour 3) ; le modèle skops du Registry ne demande que `numpy.dtype`.
