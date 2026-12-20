@@ -1,0 +1,23 @@
+Champion v13 (LogisticRegression) · LinearExplainer · contributions en log-odds
+Importance globale (|SHAP| moyen) :
+   1. checking_status          0.534
+   2. savings_status           0.278
+   3. installment_commitment   0.253
+   4. credit_history           0.247
+   5. purpose                  0.230
+   6. personal_status          0.229  <-- attribut sensible
+   7. other_payment_plans      0.196
+   8. duration                 0.171
+   9. credit_amount            0.142
+  10. own_telephone            0.139
+  11. employment               0.137
+  12. property_magnitude       0.133
+  13. housing                  0.110
+  14. existing_credits         0.056
+  15. num_dependents           0.049
+  16. foreign_worker           0.042  <-- attribut sensible
+  17. age                      0.037  <-- attribut sensible
+  18. other_parties            0.023
+  19. residence_since          0.017
+  20. job                      0.007
+-> reports/shap_summary_bar.png, shap_beeswarm.png, shap_importance.json
