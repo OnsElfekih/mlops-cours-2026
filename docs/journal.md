@@ -42,3 +42,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** Lab 7 revérifié sur `main` (15/15) ; extension drift-predictions : identifiant de prédiction dans l'API, CronJob (archive S3, PSI des scores, taux de refus, vérité terrain différée, coût métier), deux alertes + runbooks, dashboard Grafana, ADR-0001, 16 tests, `verify.sh` 11/11.
 - **Bloqué / appris :** build de l'image du job très lent (PyPI) ; `check-m7` a besoin de trafic récent avec l'en-tête `Host` de l'InferenceService.
 - **Prochaine étape :** relecture de la PR par @OnsElfekih ; déployer la nouvelle image de l'API pour que le job voie les identifiants en production.
+
+## S8 — 2026-12-20 — Lab 8 : audit de gouvernance (Eya)
+
+- **Pilote / copilote :** @Eya0519
+- **Fait :** Trivy de l'image du Lab 4 (51 CVE HIGH) puis image durcie `scoring-api:distroless` (DHI Python 3.12, non-root, sans shell : 19 HIGH, 0 CRITICAL) ; ModelScan (pickle piégé CRITICAL, ONNX ignoré, skops `numpy.dtype`) ; Fairlearn et atténuations pour `age`, `personal_status`, `foreign_worker` sur le champion v14 ; SHAP global + 3 explications locales ; Model Card (11 sections) et rapport AI Act / RGPD ; RBAC `scoring-sa` (overlay prod) et External Secrets pour `s3-credentials`. `make check-m8` : 28/29.
+- **Bloqué / appris :** réseau à quelques Ko/s : Trivy relancé avec la base en cache (`--skip-db-update`), image distroless construite à partir des wheels déjà présentes en local (Dockerfile commité inchangé), image ESO téléchargée en reprise (`curl -C -`) puis `kind load`. La release Helm `external-secrets` reste marquée `failed` (dépôt du chart injoignable) alors que les trois déploiements tournent.
+- **Prochaine étape :** relecture et fusion de la PR par @OnsElfekih, puis synchronisation Argo CD `scoring-prod` pour le dernier check (ISVC sur `scoring-sa`).
