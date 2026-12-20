@@ -92,3 +92,63 @@ le drift n'est plus surveillé.
 **Agir** : causes fréquentes : image absente du registry, Secret `s3-credentials` manquant
 dans `monitoring`, Loki ou Pushgateway injoignable, ConfigMap `scoring-drift-reference`
 absente. Relancer à la main : `kubectl create job --from=cronjob/scoring-drift manual-$(date +%s) -n monitoring`.
+
+## ScoringPredictionDrift
+
+*Extension drift-predictions* (`monitoring/prediction-drift/alerts.yaml`).
+
+**Signification** : sur la dernière fenêtre (60 min), la distribution des scores renvoyés par
+l'API s'écarte de la référence (`baseline.json`, jeu de test du champion) : PSI > 0,25, ou
+le taux de refus est à plus de 15 points de la référence. Aucun label n'est nécessaire :
+c'est le signal **précoce**. Il ne prouve pas que le modèle se trompe (une population plus
+risquée doit être plus souvent refusée).
+
+**Confirmer** : dashboard `scoring-prediction-drift`, rangée « Drift des prédictions » ;
+rapport Evidently `s3://monitoring/prediction-drift-reports/` ; logs du dernier job.
+
+```promql
+ml_prediction_score_psi{model="scoring-model"}
+ml_prediction_decision_rate{model="scoring-model"} - ml_prediction_decision_rate_reference
+```
+
+**Agir** :
+- `ml_prediction_baseline_mismatch == 1` : un nouveau modèle est en production avec
+  l'ancienne référence. Régénérer : `uv run python monitoring/prediction-drift/make_baseline.py`,
+  commit, reconstruire l'image du job.
+- `ScoringDataDrift` actif aussi : la population a changé (features), voir ce runbook.
+- Scores qui dérivent sans drift des features : version, seuil ou pré-traitement modifiés ;
+  comparer `ml_model_info` et l'analyse du canary.
+- Ne pas ré-entraîner sur ce seul signal : suivre la vérité terrain (alerte suivante).
+
+## ScoringPerformanceDegraded
+
+**Signification** : sur les prédictions dont le label est arrivé (24 h, au moins 200
+labels), la ROC AUC a baissé de plus de 0,05 ou le coût moyen par décision (FN = 5, FP = 1)
+a augmenté de plus de 20 % par rapport à la référence. C'est le signal **confirmé**. Critique :
+l'alerte porte `ct_trigger="true"`, Alertmanager appelle le webhook de ré-entraînement du
+Lab 6.
+
+**Confirmer** : dashboard, rangée « Vérité terrain » (AUC, coût, couverture des labels).
+
+```promql
+ml_ground_truth_roc_auc{model="scoring-model"}
+ml_ground_truth_cost_per_decision{model="scoring-model"}
+ml_ground_truth_coverage{model="scoring-model"}
+```
+
+**Agir** :
+- Couverture faible ou `ml_ground_truth_unknown_labels` élevé : jointure cassée (API sans
+  `prediction_id`, archive S3 manquante) plutôt que modèle dégradé.
+- Sinon : suivre le run de ré-entraînement (`curl localhost:8095/runs`, Lab 6) ; le nouveau
+  champion passe par le canary. Après promotion, régénérer `baseline.json`.
+- Coût en hausse sans baisse d'AUC : le classement tient, c'est le seuil qui n'est plus bon
+  (part de mauvais payeurs différente) ; revoir `decision_threshold`.
+
+## ScoringPredictionDriftJobStale
+
+**Signification** : le job `scoring-prediction-drift` n'a rien publié depuis 45 minutes.
+
+**Confirmer / Agir** : `kubectl get cronjob,jobs -n monitoring -l app=scoring-prediction-drift`,
+logs du dernier pod. Causes : image absente du registry, Secret `s3-credentials`, Loki ou
+Pushgateway injoignable. Relancer :
+`kubectl create job --from=cronjob/scoring-prediction-drift manual-$(date +%s) -n monitoring`.

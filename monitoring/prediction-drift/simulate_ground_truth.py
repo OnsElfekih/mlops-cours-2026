@@ -61,9 +61,7 @@ def parse_args(argv=None):
     p.add_argument("--concept-drift", type=float, default=0.0, metavar="P")
     p.add_argument("--delay-min", type=float, default=5.0, help="minutes")
     p.add_argument("--delay-max", type=float, default=30.0, help="minutes")
-    p.add_argument(
-        "--labels-uri", default=os.getenv("LABELS_URI", "s3://monitoring/ground-truth")
-    )
+    p.add_argument("--labels-uri", default=os.getenv("LABELS_URI", "s3://monitoring/ground-truth"))
     p.add_argument("--data", default=str(ROOT / "data" / "processed" / "test.csv"))
     p.add_argument("--seed", type=int, default=7)
     return p.parse_args(argv)

@@ -1,0 +1,54 @@
+# Fichier : monitoring/prediction-drift/alerts.yaml
+# Extension drift-predictions : deux alertes distinctes, deux questions différentes.
+#   ScoringPredictionDrift      : le modèle RÉPOND-il comme d'habitude ? (sans labels, tôt)
+#   ScoringPerformanceDegraded  : le modèle VAUT-il encore quelque chose ? (labels, tard)
+# Seule la seconde demande un ré-entraînement (ct_trigger -> webhook du Lab 6) : voir l'ADR.
+#   kubectl apply -f monitoring/prediction-drift/alerts.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: scoring-prediction-drift
+  namespace: monitoring
+  labels:
+    release: kube-prom-stack
+spec:
+  groups:
+    - name: scoring.prediction-drift
+      interval: 30s
+      rules:
+        # Valeur de l'alerte = PSI des scores (le taux de refus est dans la description)
+        - alert: ScoringPredictionDrift
+          expr: |
+            ml_prediction_score_psi{model="scoring-model"}
+            and on (model) ml_prediction_drift_detected{model="scoring-model"} == 1
+          for: 1m          # le job publie toutes les 15 min : 1 min = une publication
+          labels: {severity: warning, team: ml-platform}
+          annotations:
+            summary: "Les prédictions de scoring-model dérivent"
+            description: >-
+              PSI des scores {{ $value | printf "%.3f" }} sur la dernière fenêtre, ou taux de
+              refus trop éloigné de la référence. Le modèle répond autrement qu'à
+              l'entraînement ; la vérité terrain dira s'il se trompe.
+            runbook: "monitoring/runbooks.md#scoringpredictiondrift"
+
+        - alert: ScoringPerformanceDegraded
+          expr: ml_performance_degraded{model="scoring-model"} == 1
+          for: 1m
+          labels: {severity: critical, team: ml-platform, ct_trigger: "true"}
+          annotations:
+            summary: "Performance réelle de scoring-model dégradée (vérité terrain)"
+            description: >-
+              Sur les labels arrivés, la ROC AUC a baissé ou le coût métier moyen par décision
+              (FN = 5, FP = 1) a augmenté au-delà des seuils de config.yaml.
+              Ré-entraînement demandé.
+            drift_share: "1"
+            runbook: "monitoring/runbooks.md#scoringperformancedegraded"
+
+        - alert: ScoringPredictionDriftJobStale
+          expr: time() - max(push_time_seconds{job="scoring-prediction-drift"}) > 2700
+          for: 5m
+          labels: {severity: warning, team: ml-platform}
+          annotations:
+            summary: "Le job drift-predictions n'a rien publié depuis 45 min"
+            description: "Dernière publication il y a {{ $value | humanizeDuration }}."
+            runbook: "monitoring/runbooks.md#scoringpredictiondriftjobstale"

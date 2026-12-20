@@ -5,6 +5,7 @@ import importlib.util
 import json
 import logging
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -159,3 +160,106 @@ def test_trop_peu_de_labels_pas_de_verdict():
     perf = pd_mod.performance(few, 5, 1, settings)
     assert perf["status"] == "insufficient"
     assert not pd_mod.degraded(perf, {"roc_auc": 0.8, "cost_per_decision": 0.5}, settings)
+
+
+# --- Job de bout en bout (fichiers locaux, horloge simulée) -----------------------------
+job_spec = importlib.util.spec_from_file_location(
+    "pred_drift_job", ROOT / "monitoring" / "prediction-drift" / "job.py"
+)
+job = importlib.util.module_from_spec(job_spec)
+job_spec.loader.exec_module(job)
+
+
+def write_log(path: Path, scores: np.ndarray, ts: datetime, threshold: float) -> list[str]:
+    ids = [f"p{ts.timestamp():.0f}-{i}" for i in range(len(scores))]
+    lines = [
+        json.dumps(
+            {
+                "event": "prediction",
+                "prediction_id": pid,
+                "ts": ts.isoformat(),
+                "model_version": "test",
+                "probability": float(p),
+                "prediction": int(p >= threshold),
+                "features": {},
+            }
+        )
+        for pid, p in zip(ids, scores, strict=True)
+    ]
+    path.write_text("\n".join(lines) + "\n")
+    return ids
+
+
+@pytest.fixture
+def local_job(tmp_path, monkeypatch):
+    base_scores = rng.beta(2, 5, 400)
+    y = (rng.random(400) < base_scores).astype(int)  # labels cohérents avec les scores
+    baseline = {
+        "model_version": "test",
+        "threshold": 0.4,
+        "decision_rate": float((base_scores >= 0.4).mean()),
+        "roc_auc": 0.80,
+        "cost_per_decision": 0.50,
+        "scores": base_scores.tolist(),
+    }
+    (tmp_path / "baseline.json").write_text(json.dumps(baseline))
+    for name, value in {
+        "BASELINE_PATH": tmp_path / "baseline.json",
+        "PREDICTIONS_PATH": tmp_path / "api.log",
+        "ARCHIVE_URI": tmp_path / "archive",
+        "LABELS_URI": tmp_path / "labels",
+        "REPORTS_URI": tmp_path / "reports",
+        "PUSHGATEWAY_URL": "",
+        "CT_WEBHOOK_URL": "",
+    }.items():
+        monkeypatch.setattr(job, name, str(value))
+    return tmp_path, y
+
+
+def test_job_sans_derive_pas_d_alerte(local_job):
+    tmp, _ = local_job
+    now = datetime(2026, 12, 20, 12, tzinfo=UTC)
+    write_log(tmp / "api.log", rng.beta(2, 5, 500), now - timedelta(minutes=5), 0.4)
+    out = job.run(now)
+    assert out["drift"]["status"] == "ok" and not out["degraded"]
+    assert list((tmp / "archive").rglob("*.jsonl"))  # fenêtre archivée pour la vérité terrain
+
+
+def test_job_drift_d_abord_puis_verite_terrain(local_job):
+    """La démo de l'extension : alerte sur les scores tout de suite, dégradation confirmée
+    seulement quand les labels (en retard) arrivent."""
+    tmp, _ = local_job
+    t0 = datetime(2026, 12, 20, 12, tzinfo=UTC)
+    scores = rng.beta(5, 2, 500)  # le modèle répond autrement
+    ids = write_log(tmp / "api.log", scores, t0 - timedelta(minutes=5), 0.4)
+    labels = (rng.random(500) < 0.5).astype(int)  # la réalité ne suit plus les scores
+    (tmp / "labels").mkdir()
+    arrival = (t0 + timedelta(minutes=30)).isoformat()  # labels publiés 30 min plus tard
+    (tmp / "labels" / "l.jsonl").write_text(
+        "".join(
+            json.dumps({"prediction_id": i, "label": int(lab), "available_at": arrival}) + "\n"
+            for i, lab in zip(ids, labels, strict=True)
+        )
+    )
+    early = job.run(t0)
+    assert early["drift"]["alert"]
+    assert early["ground_truth"]["status"] == "insufficient" and not early["degraded"]
+
+    later = job.run(t0 + timedelta(minutes=45))  # labels arrivés
+    assert later["ground_truth"]["labels"] == 500
+    assert later["degraded"]
+
+
+def test_psi_maison_et_evidently_concordent():
+    from evidently import DataDefinition, Dataset, Report
+    from evidently.metrics import ValueDrift
+
+    dd = DataDefinition(numerical_columns=["probability"])
+    for current, drifted in ((rng.beta(2, 5, 1000), False), (rng.beta(5, 2, 1000), True)):
+        snap = Report([ValueDrift(column="probability", method="psi", threshold=0.25)]).run(
+            Dataset.from_pandas(pd.DataFrame({"probability": current}), data_definition=dd),
+            Dataset.from_pandas(pd.DataFrame({"probability": REFERENCE}), data_definition=dd),
+        )
+        evidently_psi = float(snap.dict()["metrics"][0]["value"])
+        ours = pd_mod.psi(REFERENCE, current)
+        assert (evidently_psi > 0.25) == (ours > 0.25) == drifted
