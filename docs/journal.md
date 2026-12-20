@@ -35,3 +35,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Prochaine étape :**
 
 -->
+
+## S10 — 2026-12-20 — Extension drift-predictions (Eya)
+
+- **Pilote / copilote :** @Eya0519
+- **Fait :** Lab 7 revérifié sur `main` (15/15) ; extension drift-predictions : identifiant de prédiction dans l'API, CronJob (archive S3, PSI des scores, taux de refus, vérité terrain différée, coût métier), deux alertes + runbooks, dashboard Grafana, ADR-0001, 16 tests, `verify.sh` 11/11.
+- **Bloqué / appris :** build de l'image du job très lent (PyPI) ; `check-m7` a besoin de trafic récent avec l'en-tête `Host` de l'InferenceService.
+- **Prochaine étape :** relecture de la PR par @OnsElfekih ; déployer la nouvelle image de l'API pour que le job voie les identifiants en production.
