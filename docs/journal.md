@@ -55,3 +55,27 @@ Nous avons retenu les rapports v13 correspondant à l’export ONNX et conservé
 les résultats v14 d’Eya à part. La variante sous contrainte exclut la colonne
 sensible étudiée pendant la prédiction. Le [bilan](../reports/m8/consolidation.md)
 décrit les écarts et les contrôles à refaire sur la branche commune.
+
+
+## 21 décembre 2026 — Validation consolidée du Lab 8
+
+- Auteurs : Ons Elfekih et Eya.
+- Branche : `Ons/mlops-improvements`.
+- Consolidation des deux implémentations de gouvernance.
+- Tests du projet : 84/84 réussis.
+- Ruff et formatage : conformes.
+- Argo CD staging et production : Synced et Healthy.
+- Champion MLflow : v13, seuil de décision 0.3182.
+- Cohérence de l'audit Fairlearn et des métadonnées ONNX validée.
+- Image Distroless Python 3.12, UID 65532, sans shell ni pip.
+- Trivy 0.75.0 : 63 CVE HIGH/CRITICAL pour le Lab 4
+  contre 19 pour l'image consolidée, soit une réduction de 69.84 %.
+- Aucune CVE CRITICAL détectée dans les deux images.
+- External Secrets et RBAC validés.
+- Validation finale : 29/29 vérifications réussies.
+- Aucun changement des alias du Model Registry.
+
+Preuve : [Validation finale du Lab 8](../reports/m8/consolidated-scan/check-m8.log).
+
+Les résultats historiques d'Ons et Eya sont conservés séparément
+des mesures de la version consolidée.
