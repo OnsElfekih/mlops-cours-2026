@@ -1,7 +1,7 @@
-No settings file detected at /home/onselfekih/Bureau/MLOps/mlops-cours-2026/modelscan-settings.toml. Using defaults.
+No settings file detected at ./modelscan-settings.toml. Using defaults.
 
-Scanning /home/onselfekih/Bureau/MLOps/mlops-cours-2026/packaging/scan-demo/model.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
-Scanning /home/onselfekih/Bureau/MLOps/mlops-cours-2026/packaging/scan-demo/malicious.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+Scanning ./packaging/scan-demo/model.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+Scanning ./packaging/scan-demo/malicious.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
 
 --- Summary ---
 
@@ -21,8 +21,9 @@ Total Issues By Severity:
 Unsafe operator found:
   - Severity: CRITICAL
   - Description: Use of unsafe operator 'system' from module 'posix'
-  - Source: /home/onselfekih/Bureau/MLOps/mlops-cours-2026/packaging/scan-demo/malicious.pkl
+  - Source: ./packaging/scan-demo/malicious.pkl
 
 --- Skipped ---
 
-Total skipped: 1 - run with --show-skipped to see the full list.
+Total skipped: 1 - run with --show-skipped to see the full
+list.

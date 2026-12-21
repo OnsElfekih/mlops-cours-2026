@@ -1,0 +1,5 @@
+Modele : scoring-model v13
+Format : Skops
+Types non approuves par defaut : ['numpy.dtype']
+Nombre de types : 1
+PASS : types conformes au resultat attendu

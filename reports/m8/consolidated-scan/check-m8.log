@@ -1,0 +1,38 @@
+./labs/m8-*/check.sh
+Lab 8 — Audit de gouvernance (image scoring-api:distroless-m8-consolidated, namespace scoring)
+✅ Fichiers du lab présents (governance/, Dockerfile.distroless, k8s/)
+-- Sécurité
+✅ Rapports Trivy (full, critical, distroless)
+✅ CVE HIGH/CRITICAL : distroless ≤ image du Lab 4
+   ↳ HIGH+CRITICAL : 63 (Lab 4) -> 19 (distroless)
+✅ Image scoring-api:distroless-m8-consolidated construite
+✅ Image : utilisateur non-root
+✅ Image : aucun shell
+✅ Image : Python 3.12
+✅ Image : /health répond
+✅ ModelScan : pickle piégé détecté (CRITICAL)
+✅ ModelScan : ONNX sans problème
+-- Équité et explicabilité (attributs sensibles de dataset.yaml)
+✅ Rapport d'équité : un rapport par attribut sensible, groupes cohérents
+✅ Rapport d'équité = champion actuel (version, seuil)
+✅ Atténuations comparées pour chaque attribut (+ test de proxy)
+✅ SHAP : importance globale + beeswarm
+✅ SHAP : importance couvrant toutes les features
+✅ SHAP : ≥ 3 waterfalls + explications rédigées
+-- Documentation
+✅ Model Card : sections attendues (≥ 11)
+✅ Model Card complète (aucun TODO, attributs sensibles, haut risque)
+✅ Rapport de conformité AI Act (5 sections, aucun TODO)
+-- Kubernetes
+✅ External Secrets Operator installé
+✅ API external-secrets.io/v1 servie
+✅ SecretStore course-secrets prêt
+✅ ExternalSecret s3-credentials synchronisé (SecretSynced)
+✅ Secret s3-credentials possédé par ESO, identique à la source
+✅ Aucune valeur secrète dans k8s/ ni serving/
+✅ RBAC : scoring-sa (sans jeton monté), Role, RoleBinding
+✅ RBAC : create pods = no, list secrets = no, get s3-credentials = yes
+✅ Overlay Git de prod : serviceAccountName scoring-sa
+✅ InferenceService scoring-model sur le ServiceAccount scoring-sa
+
+Résultat : 29/29 vérifications OK
