@@ -1,6 +1,6 @@
 {
   "model_name": "scoring-model",
-  "model_version": "13",
+  "model_version": "14",
   "decision_threshold": 0.3182,
   "n_test": 200,
   "business_cost": 105.0,
