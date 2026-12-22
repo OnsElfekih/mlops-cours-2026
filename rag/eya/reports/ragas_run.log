@@ -1,0 +1,42 @@
+Evaluating: Quels outils utilise-t-on pour versionner les donn...
+Evaluating: Quel stockage objet S3 le cours utilise-t-il, et p...
+Evaluating: Comment désigner le modèle en production dans le r...
+Evaluating: Dans quel format MLflow 3 sérialise-t-il un modèle...
+Evaluating: Quel jeu de données sert de fil rouge au cours ?...
+
+Juge : qwen3.5:4b — 5 questions × 4 métriques
+  [1] faithfulness = 0.750
+  [1] answer_relevancy = 0.732
+  [1] context_precision = 0.450
+  [1] context_recall = 0.500
+Scored 1/5: faithfulness=0.75, answer_relevancy=0.73, context_precision=0.45, context_recall=0.50
+Durée cumulée : 354.5 s
+  [2] faithfulness = 0.857
+  [2] answer_relevancy = 0.587
+  [2] context_precision = 1.000
+  [2] context_recall = 1.000
+Scored 2/5: faithfulness=0.86, answer_relevancy=0.59, context_precision=1.00, context_recall=1.00
+Durée cumulée : 611.0 s
+  [3] faithfulness = 1.000
+  [3] answer_relevancy = 0.698
+  [3] context_precision = 0.200
+  [3] context_recall = 0.500
+Scored 3/5: faithfulness=1.00, answer_relevancy=0.70, context_precision=0.20, context_recall=0.50
+Durée cumulée : 814.6 s
+  [4] faithfulness = 1.000
+  [4] answer_relevancy = 0.900
+  [4] context_precision = 1.000
+  [4] context_recall = 1.000
+Scored 4/5: faithfulness=1.00, answer_relevancy=0.90, context_precision=1.00, context_recall=1.00
+Durée cumulée : 1027.5 s
+  [5] faithfulness = 1.000
+  [5] answer_relevancy = 0.426
+  [5] context_precision = 0.756
+  [5] context_recall = 1.000
+Scored 5/5: faithfulness=1.00, answer_relevancy=0.43, context_precision=0.76, context_recall=1.00
+Durée cumulée : 1255.0 s
+
+=== RESULTATS RAGAS ===
+{'faithfulness': 0.921, 'answer_relevancy': 0.668, 'context_precision': 0.681, 'context_recall': 0.8}
+
+Details sauves dans /home/user/Bureau/MLOps/mlops-cours-2026/rag/reports/ragas_results.csv

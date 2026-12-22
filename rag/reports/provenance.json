@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-20T22:11:07+01:00",
+  "model": "qwen3.5:4b",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "ollama": "0.35.1",
+  "qdrant": "1.19.2",
+  "points": 1454,
+  "unique_texts": 1429,
+  "unique_sources": 11,
+  "input_sha256": {
+    "golden_set.json": "c2dbd21270ef814681630efb058dfce4f2efd30a4baa5719858f7337e8ada8cf",
+    "uv.lock": "8a16566b607845acf3a50cb9cfd79835441cf23f5327ac7fc280daf1a64ab0bc",
+    "rag.py": "1e523c68b1e261ba754444dd1b5e1725bfc1d333b6ab0b40ca2d30cc7fc012e5",
+    "grounding.py": "1c9967f34336c878b3c734b257e123b0fe39b2d8c9a14cf67335e78101c04765",
+    "retrieval.py": "1816fea197a3eda0718e01158ce20047a8d391ce3163e919ba07625edc3e9a9c",
+    "config.py": "1684a23bddcdf2c91b04ea35008ad9e1a54c22d22d7b08c23b6ecad2882d3384"
+  },
+  "examples": [
+    {
+      "source": [
+        "labs/m9-llmops/README.md"
+      ],
+      "references": [
+        3
+      ],
+      "filter_matches": true
+    },
+    {
+      "source": [
+        "labs/m9-llmops/README.md"
+      ],
+      "references": [
+        1,
+        2
+      ],
+      "filter_matches": true
+    }
+  ],
+  "questions": [
+    {
+      "question": 1,
+      "trace_id": "a06dd160fd6d0cbd80c0e44990e2ea24",
+      "start": "2026-12-20T20:38:45.302063+00:00",
+      "model": "qwen3.5:4b",
+      "response_sha256": "07f0201501cea77c25eac2300c6879e092c109835589443b687a5a680633bb88",
+      "raw_equals_evaluated": true,
+      "full_reference_hits": [],
+      "editorial_hint_ranks": [],
+      "passages": [
+        {
+          "rank": 1,
+          "sources": [
+            "labs/m5-serving/README.md"
+          ],
+          "sha256": "902c34ec99f517f55366bea1fcf647c730fee2aa80bea8fa3f30e361d5833462"
+        },
+        {
+          "rank": 2,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "101564a6ad7211e09c61345f607147b0105c8ad14451cf4202d5a2ebe6a86a6a"
+        },
+        {
+          "rank": 3,
+          "sources": [
+            "labs/m10-capstone/README.md"
+          ],
+          "sha256": "6b8384a75af4a95b32ec1975f8a9bcab590501dfdb32c48ca89224a3fb06ae57"
+        },
+        {
+          "rank": 4,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "b4ca2c2e1d7cf1a130429e61577f7fe616110699cc43b53ff2bf7abb9bb9fedc"
+        },
+        {
+          "rank": 5,
+          "sources": [
+            "labs/m10-capstone/README.md"
+          ],
+          "sha256": "14a04bda238c248cae12c0e3820ea074d82372a759010aa3c1054b3d1d87c358"
+        }
+      ],
+      "published_response_sha256": "7bac8f31305a4642d3b997101708406732e1b82738bee6423ce909e15780dc9a",
+      "publication_note": "Deux espaces Markdown de fin de ligne supprimés avant le saut de ligne."
+    },
+    {
+      "question": 2,
+      "trace_id": "735000fd23bd3019a344b1dc76cc2691",
+      "start": "2026-12-20T20:39:21.023010+00:00",
+      "model": "qwen3.5:4b",
+      "response_sha256": "b0865a61e1dd9728ff8bc47bb001c4a62c0f59d6e8df3141b61fcdb89cc07eef",
+      "raw_equals_evaluated": true,
+      "full_reference_hits": [],
+      "editorial_hint_ranks": [
+        5
+      ],
+      "passages": [
+        {
+          "rank": 1,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "c08418e1331ebcf577b5359fc83f49c4b6bc10dabd8741120ad6f49c092ccea4"
+        },
+        {
+          "rank": 2,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "65942d288132c0a65913d4ce92793cb8d60a5efa2da0dabcf76b1556a67cc405"
+        },
+        {
+          "rank": 3,
+          "sources": [
+            "labs/m2-pipelines/README.md"
+          ],
+          "sha256": "0312bdef00024cfd16c85cb81a91ed050c12ad837c6dcf652c0e6bf33b7e0a58",
+          "published_sha256": "e1279981e961d6529baffceee172db4259d5c7e63699002c94cf8c838a11bd38",
+          "publication_note": "Identifiants de démonstration masqués dans la ligne du tableau."
+        },
+        {
+          "rank": 4,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "91e7a89ca7c85cc745c9b5527a1dacb0ece9c142dbd012e0ab66f325d4f707b6"
+        },
+        {
+          "rank": 5,
+          "sources": [
+            "labs/m9-llmops/README.md"
+          ],
+          "sha256": "d9b43cbdbbf2bb6e75b5b4f0313801e2e79a78feb350a8bc12b0ea5714c684a1"
+        }
+      ]
+    },
+    {
+      "question": 3,
+      "trace_id": "bbddbb616972f3ea665948328f3405a9",
+      "start": "2026-12-20T20:40:00.296036+00:00",
+      "model": "qwen3.5:4b",
+      "response_sha256": "b42e5758b80e77e2e812aaf568f4b9ba4c164cf7d61d5860765cac02317941e7",
+      "raw_equals_evaluated": true,
+      "full_reference_hits": [],
+      "editorial_hint_ranks": [],
+      "passages": [
+        {
+          "rank": 1,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "184c3dec27d5b580daaa1f298ca4aa0f47c907f524849354d483e10745340b6f"
+        },
+        {
+          "rank": 2,
+          "sources": [
+            "labs/m10-capstone/README.md"
+          ],
+          "sha256": "d40bb1d97a9643fc60608c568457de7576d742d5190311aea891ee940f1d43c1"
+        },
+        {
+          "rank": 3,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "3d4884fc28d510e494bd245d638c79715d8b4877dc0f4deed787b0ca8b733a03"
+        },
+        {
+          "rank": 4,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "6d183100e2ba5653d9a9aa112485f514c5d8a31b364a5104b50f7c857245ea72"
+        },
+        {
+          "rank": 5,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "2bb13fb0d8d1fd15596825fb9790c421753d288e1f7ef12c91c2155026882ec1"
+        }
+      ]
+    },
+    {
+      "question": 4,
+      "trace_id": "2cc420604379d351f7599e56b449f1c5",
+      "start": "2026-12-20T20:40:09.416132+00:00",
+      "model": "qwen3.5:4b",
+      "response_sha256": "07ee7fd54390d9734fe2e2a836d401483388e0f26d055b96b9359cad2da4090d",
+      "raw_equals_evaluated": true,
+      "full_reference_hits": [],
+      "editorial_hint_ranks": [],
+      "passages": [
+        {
+          "rank": 1,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "9da446673820ea537e201c2b7c556ab01ce0481ac7db2ff1f52d1e793d4afe3b"
+        },
+        {
+          "rank": 2,
+          "sources": [
+            "labs/m3-validation/README.md"
+          ],
+          "sha256": "cb29fc5e218f6a961d8bd343f6ffcd702eb1d1501c83c7d4e7e78692f798d650"
+        },
+        {
+          "rank": 3,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "b280ab85f9359094efc5ee6ab55e626b61df6acceb9cb2c249cfd1fa7dd138e3"
+        },
+        {
+          "rank": 4,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "5bcb60c536b98a30ba569ff6e2cbd7f0a840da7cc849e6652d0c37b34fd6e158"
+        },
+        {
+          "rank": 5,
+          "sources": [
+            "labs/m6-cicd/README.md"
+          ],
+          "sha256": "d965a1b4852181d5a604473e3d188031eac6a2c1fd118ce0e35f754bba023ded"
+        }
+      ]
+    },
+    {
+      "question": 5,
+      "trace_id": "c111b8ee5ea29a812f36360a24dc73b2",
+      "start": "2026-12-20T20:40:16.989336+00:00",
+      "model": "qwen3.5:4b",
+      "response_sha256": "4b9d2f1630562fb247da9d5b8361a7550afff298e951b76b71277eba2416404a",
+      "raw_equals_evaluated": true,
+      "full_reference_hits": [],
+      "editorial_hint_ranks": [],
+      "passages": [
+        {
+          "rank": 1,
+          "sources": [
+            "labs/m1-versioning/README.md"
+          ],
+          "sha256": "2f67e858a21450c3645f2f6af594aae34febd9d68c39ee4603d86169cb477232"
+        },
+        {
+          "rank": 2,
+          "sources": [
+            "labs/m10-capstone/README.md"
+          ],
+          "sha256": "fbc0e8093ea2d5836ae848823ef448baeb09cac8c14388acbb28a540c58bbcb6"
+        },
+        {
+          "rank": 3,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "67385b7dab9688ae14b2d273af4c8b94c739ab9583f7a6f8414a86dfc158156e"
+        },
+        {
+          "rank": 4,
+          "sources": [
+            "labs/m10-capstone/README.md"
+          ],
+          "sha256": "6b8384a75af4a95b32ec1975f8a9bcab590501dfdb32c48ca89224a3fb06ae57"
+        },
+        {
+          "rank": 5,
+          "sources": [
+            "labs/m0-setup/README.md"
+          ],
+          "sha256": "e5ee1f283f09bfe1cf95d2b5d10ce929fff5cf1c53f96563bdd1f9d874152ec9"
+        }
+      ]
+    }
+  ]
+}

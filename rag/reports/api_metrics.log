@@ -1,0 +1,25 @@
+2026-12-20T22:18:30+01:00
+GET /health
+{"status":"ok","model":"qwen3.5:4b","collection":"mlops_course","points":1454}
+GET /metrics — séries rag_
+rag_requests_total{status="ok"} 4.0
+rag_requests_total{status="blocked"} 1.0
+rag_requests_created{status="ok"} 1.7977994971156013e+09
+rag_requests_created{status="blocked"} 1.797799627391444e+09
+rag_request_duration_seconds_bucket{le="0.5"} 1.0
+rag_request_duration_seconds_bucket{le="1.0"} 1.0
+rag_request_duration_seconds_bucket{le="2.0"} 1.0
+rag_request_duration_seconds_bucket{le="5.0"} 1.0
+rag_request_duration_seconds_bucket{le="10.0"} 2.0
+rag_request_duration_seconds_bucket{le="20.0"} 4.0
+rag_request_duration_seconds_bucket{le="30.0"} 4.0
+rag_request_duration_seconds_bucket{le="60.0"} 5.0
+rag_request_duration_seconds_bucket{le="120.0"} 5.0
+rag_request_duration_seconds_bucket{le="+Inf"} 5.0
+rag_request_duration_seconds_count 5.0
+rag_request_duration_seconds_sum 64.13231874200574
+rag_request_duration_seconds_created 1.7977994403149529e+09
+rag_llm_tokens_total{direction="input"} 3541.0
+rag_llm_tokens_total{direction="output"} 268.0
+rag_llm_tokens_created{direction="input"} 1.7977994971156273e+09
+rag_llm_tokens_created{direction="output"} 1.7977994971156423e+09

@@ -1,0 +1,75 @@
+2026-12-20T22:12:07+01:00
+Python 3.12.3
+ruff 0.16.10
+pytest 9.1.1
+ragas 0.4.3
+langchain-core 1.6.6
+fastembed 0.8.1
+qdrant-client 1.19.1
+arize-phoenix 20.19.0
+Syntaxe : 15 fichiers Python valides
+ruff check --no-cache .
+All checks passed!
+ruff format --check --no-cache .
+16 files already formatted
+python -B -m pytest -q -p no:cacheprovider test_pipeline.py test_verify_ragas.py
+....................                                                     [100%]
+20 passed in 2.16s
+2026-12-20T22:15:12+01:00
+Python 3.12.3
+ruff 0.16.10
+pytest 9.1.1
+ragas 0.4.3
+langchain-core 1.6.6
+fastembed 0.8.1
+qdrant-client 1.19.1
+arize-phoenix 20.19.0
+Syntaxe : 15 fichiers Python valides
+ruff check --no-cache .
+All checks passed!
+ruff format --check --no-cache .
+16 files already formatted
+python -B -m pytest -q -p no:cacheprovider test_pipeline.py test_verify_ragas.py
+.....................                                                    [100%]
+21 passed in 1.01s
+Modification après export limitée au seuil CI ; code de calcul des scores identique.
+Test isolé de la gate : moyenne=0.699, seuil=0.7, retour=1 : OK
+Test isolé de la gate : moyenne=0.7, seuil=0.7, retour=1 : OK
+Test isolé de la gate : moyenne=0.701, seuil=0.7, retour=0 : OK
+Test isolé de la gate : moyenne=nan, seuil=0.7, retour=1 : OK
+Test isolé de la gate : moyenne=0.699, seuil=None, retour=0 : OK
+2026-12-20T22:17:13+01:00
+Python 3.12.3
+ruff 0.16.10
+pytest 9.1.1
+ragas 0.4.3
+langchain-core 1.6.6
+fastembed 0.8.1
+qdrant-client 1.19.1
+arize-phoenix 20.19.0
+Syntaxe : 15 fichiers Python valides
+ruff check --no-cache .
+All checks passed!
+ruff format --check --no-cache .
+16 files already formatted
+python -B -m pytest -q -p no:cacheprovider test_pipeline.py test_verify_ragas.py
+.....................                                                    [100%]
+21 passed in 1.01s
+2026-12-20T22:25:44+01:00
+Contrôles avant publication (hors ligne)
+ruff check --no-cache .
+All checks passed!
+ruff format --check --no-cache .
+16 files already formatted
+python -B -m pytest -q -p no:cacheprovider test_pipeline.py test_verify_ragas.py
+......................                                                   [100%]
+22 passed in 0.99s
+python -B verify_ragas.py --provenance
+Empreintes, réponses, ordre des passages et scores du journal concordants
+5 questions, 20 mesures finies, CSV et JSON cohérents
+{
+  "faithfulness": 0.971,
+  "answer_relevancy": 0.686,
+  "context_precision": 0.698,
+  "context_recall": 0.833
+}
