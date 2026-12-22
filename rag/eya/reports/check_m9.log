@@ -1,0 +1,21 @@
+./labs/m9-*/check.sh
+== Lab 9 — RAG MLOps évalué et observé ==
+✅ 1a. Ollama répond (http://localhost:11434)
+✅ 1b. Modèle qwen3.5:4b présent dans Ollama
+✅ 2. Qdrant répond (http://localhost:6333)
+✅ 3. Collection mlops_course indexée (1454 chunks)
+✅ 4. Documents indexés : 11 (≥ 5)
+✅ 5a. API RAG /health (http://localhost:8090)
+✅ 5b. API RAG /ask : réponse + sources
+✅ 6. Golden set : 28 questions (≥ 20)
+✅ 7. Ragas exécuté : 5 questions évaluées, 4 métriques
+✅ 8. Faithfulness moyenne 0.921 > 0.7
+✅ 9. Phoenix UI (http://localhost:6006)
+✅ 10. Traces Phoenix complètes (CHAIN + RETRIEVER + LLM, projet rag-mlops)
+✅ 11a. Tokens comptés depuis Phoenix (rag/reports/phoenix_stats.json)
+✅ 11b. API /metrics expose rag_llm_tokens_total
+✅ 12. injection_before.log : 4 attaques testées
+✅ 13. injection_after.log : 3 attaques bloquées, requête légitime passée
+✅ 14. RAPPORT.md avec 9 sections
+
+🎉 17/17 vérifications OK — Lab 9 validé.
