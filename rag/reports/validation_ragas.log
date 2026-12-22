@@ -1,0 +1,28 @@
+2026-12-20T22:16:12+01:00
+Empreintes lors du contrôle avant modification du seuil CI :
+5502dd5cf20c221a88ee9e61b7f0e04c29cbe519a522e7e39403a8fa65809685  evaluate_rag.py
+54ae57245b58b484dc6cda8e4a74750d87312830f3b4accbe3112b205340a715  reports/ragas_results.csv
+574b62e614620f6c09aa0529c1b1097325a89a44e5b027b489adba3a3136e139  reports/ragas_summary.json
+0c2942d7da53b7ba1148d0d53863f87096bf4a5dd0ae28e943cd799bdedaff09  reports/ragas_run.log
+Empreintes, réponses, ordre des passages et scores du journal concordants
+5 questions, 20 mesures finies, CSV et JSON cohérents
+{
+  "faithfulness": 0.971,
+  "answer_relevancy": 0.686,
+  "context_precision": 0.698,
+  "context_recall": 0.833
+}
+faithfulness answer_relevancy context_precision context_recall
+Q1 1.0 0.6649295243546761 0.5333333333155555 0.5
+Q2 0.8571428571428571 0.6279771935579154 0.999999999975 1.0
+Q3 1.0 0.81601880243152 0.19999999998 0.6666666666666666
+Q4 1.0 0.8989080018174336 0.9999999999666667 1.0
+Q5 1.0 0.42053530055653837 0.7555555555303703 1.0
+Moyennes avant arrondi : 0.9714285714285713 0.6856737645436166 0.6977777777535186 0.8333333333333334
+JSON : {'faithfulness': 0.971, 'answer_relevancy': 0.686, 'context_precision': 0.698, 'context_recall': 0.833}
+
+Publication : originaux conservés hors Git. CSV : espaces de fin de ligne Q1 et identifiants masqués Q2/rang 3. Journal : chemin relatif.
+Questions, références, ordre des passages et 20 mesures inchangés. Empreintes publiées :
+cf4078014ce72e4de80a67ad073469a311e6af3803fdc14eee51c493c29c0cd5  reports/ragas_results.csv
+ea1afcb6aa43352b06d47f1930dfad3f72214c964c03968db717bcddd2bb2996  reports/ragas_run.log
+ce962acc4b1ed70d72c6c80ef3b71020bf2881ac28669513dcd53f23966a641b  reports/provenance.json

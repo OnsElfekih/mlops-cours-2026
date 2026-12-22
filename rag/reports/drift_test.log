@@ -1,0 +1,6 @@
+REPONSE: Pour déclencher un ré-entraînement, envoyez l'événement de dérive via la commande `uv run python -m pipelines.trigger_ct send --event reports/drift/drift_event.json`. Cela génère une sortie HTTP 200 Accepted dans le webhook et lance le pipeline `scoring-ct` qui aboutit à la promotion du challenger. Le rapport Markdown de la gate `promotion-gate` confirme ensuite l'artefact `report`.
+
+SOURCES:
+ - labs/m6-cicd/README.md
+ - labs/m7-monitoring/README.md
+ - labs/m3-validation/README.md

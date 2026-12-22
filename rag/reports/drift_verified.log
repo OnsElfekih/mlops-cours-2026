@@ -1,0 +1,6 @@
+REPONSE: Commande documentée : `uv run python -m pipelines.trigger_ct send --event reports/drift/drift_event.json`. Statut HTTP attendu : `202 Accepted`.
+
+SOURCES:
+ - labs/m6-cicd/README.md
+ - labs/m7-monitoring/README.md
+ - labs/m3-validation/README.md
