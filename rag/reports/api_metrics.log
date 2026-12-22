@@ -1,0 +1,6 @@
+rag_requests_total{status="ok"} 1.0
+rag_requests_created{status="ok"} 1.797913572772685e+09
+rag_llm_tokens_total{direction="input"} 712.0
+rag_llm_tokens_total{direction="output"} 57.0
+rag_llm_tokens_created{direction="input"} 1.7979135727727032e+09
+rag_llm_tokens_created{direction="output"} 1.7979135727727137e+09
