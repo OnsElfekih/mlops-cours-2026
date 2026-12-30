@@ -10,6 +10,47 @@ une brique, et le résultat final est votre mini-projet.
 > (chacun crée le sien). Ajoutez votre partenaire et l'enseignant comme collaborateurs.
 > Détails : Lab 0, étape 3.
 
+## Projet en ligne
+
+| | |
+|---|---|
+| URL | <https://scoring-api-505615962031.europe-west1.run.app> |
+| Essayer une prédiction | [`/docs`](https://scoring-api-505615962031.europe-west1.run.app/docs), puis `POST /predict` |
+| Fournisseur et service | Google Cloud, Cloud Run, région `europe-west1` (Belgique) |
+| Image | `ghcr.io/onselfekih/mlops-cours-2026/scoring-api:2.1.27`, publiée par la CI |
+| Modèle | `scoring-model@champion`, version 13 (affichée sur `/metadata`) |
+
+**Déployer** (Cloud Shell ou poste avec `gcloud`, projet lié à un compte de facturation) :
+
+```bash
+gcloud services enable run.googleapis.com
+gcloud run deploy scoring-api \
+  --image ghcr.io/onselfekih/mlops-cours-2026/scoring-api:2.1.27 \
+  --region europe-west1 --port 8000 --allow-unauthenticated \
+  --cpu 1 --memory 512Mi --min-instances 0 --max-instances 2 \
+  --set-env-vars LOG_PREDICTIONS=false
+```
+
+Depuis la console, réglez aussi la **sonde de démarrage** sur le port 8000 : elle garde sinon
+le port 8080 par défaut et la révision ne devient jamais prête.
+
+**Vérifier** :
+
+```bash
+URL=https://scoring-api-505615962031.europe-west1.run.app
+curl -fsS "$URL/health"
+curl -fsS "$URL/metadata" | jq .model
+uv run python packaging/sample_request.py > /tmp/request.json
+curl -fsS -X POST "$URL/predict" -H "Content-Type: application/json" -d @/tmp/request.json
+```
+
+**Mettre à jour le modèle** : exporter le nouveau champion en ONNX (Lab 4) et le fusionner dans
+`main`. La CI publie une nouvelle image ; relancez `gcloud run deploy` avec son tag.
+
+**Coûts** : facturation à la requête, 2 instances au plus, zéro instance sans trafic (la première
+requête attend le démarrage), alerte de budget à 10 $ par mois. Supprimer le service après
+l'évaluation : `gcloud run services delete scoring-api --region europe-west1`.
+
 ## Démarrage
 
 ```bash
