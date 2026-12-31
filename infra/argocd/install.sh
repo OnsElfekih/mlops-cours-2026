@@ -47,6 +47,10 @@ retry 3 k apply -n "${NS}" --server-side --force-conflicts -f "${URL}"
 log "Réconciliation toutes les 60 s ; composants inutiles au cours à 0 réplique"
 k -n "${NS}" patch configmap argocd-cm --type merge \
   -p '{"data":{"timeout.reconciliation":"60s","timeout.reconciliation.jitter":"10s"}}'
+log "Configuration de la santé des InferenceServices KServe"
+k -n "${NS}" patch configmap argocd-cm --type merge \
+  --patch-file kserve-health-patch.yaml
+
 k -n "${NS}" scale deploy argocd-dex-server argocd-notifications-controller \
   argocd-applicationset-controller --replicas=0
 # Le délai de réconciliation n'est lu qu'au démarrage du contrôleur et du repo-server
