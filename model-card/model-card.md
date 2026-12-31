@@ -1,5 +1,16 @@
 # Model Card — scoring-model v13
 
+## Identification du dataset
+
+- Dataset : `german-credit` (Statlog German Credit).
+- Configuration : `dataset.yaml`.
+- Variable cible : `credit_risk`.
+- Classe positive : `bad`.
+- Volume : 1 000 observations et 20 variables explicatives.
+- Version DVC : `24b8e38b9c8688d495afc8eb5cb40127`.
+- Documentation : [Dataset Card](../docs/dataset-card.md).
+
+
 Binôme : Ons El Fekih et Eya
 
 Dataset : German Credit

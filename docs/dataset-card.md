@@ -1,26 +1,17 @@
 # Dataset card — Statlog German Credit
 
-<!--
-Fiche descriptive du jeu de données (inspirée de « Datasheets for Datasets », Gebru et al., 2021).
-Elle est PRÉ-REMPLIE pour le fil rouge German Credit : si vous gardez ce dataset, relisez-la,
-complétez les champs [À compléter] et ajoutez ce que vous avez découvert vous-mêmes (Lab 3 :
-validation, Lab 8 : équité). Si vous changez de dataset, réécrivez-la entièrement en gardant
-les mêmes sections. Les chiffres doivent être ceux de VOS données (data/raw/dataset.csv).
-Le pré-contrôle de rendu (make check-m10) refuse une fiche qui contient encore « [À compléter ».
--->
-
 | Champ | Valeur |
 |---|---|
 | Nom (`dataset.yaml` → `name`) | `german-credit` |
 | Source | [UCI ML Repository, dataset 144](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data) |
 | Licence | CC BY 4.0 (attribution obligatoire, voir « Citation ») |
 | Obtention | `python -m src.download` → `data/raw/dataset.csv` (libellés décodés comme OpenML `credit-g`) |
-| Version suivie | DVC, remote `storage` (`s3://dvc-store/scoring`), hash : [À compléter : `md5` de `data/raw/dataset.csv` dans `dvc.lock`] |
-| Taille | 1 000 lignes × 21 colonnes (20 variables + cible), ≈ 140 Ko en CSV |
+| Version suivie | DVC, remote `storage` (`s3://dvc-store/scoring`), hash : `24b8e38b9c8688d495afc8eb5cb40127` |
+| Taille | 1 000 lignes × 21 colonnes (20 variables + cible), 139 022 octets en CSV |
 | Tâche | Classification binaire supervisée |
 | Cible | `credit_risk` ∈ {`good`, `bad`} ; classe positive (à détecter) : `bad` |
-| Responsables de la fiche | [À compléter : @pseudo-1, @pseudo-2] |
-| Dernière mise à jour | [À compléter : AAAA-MM-JJ] |
+| Responsables de la fiche | Ons ELFEKIH (@OnsElfekih), Eya Guizani (@Eya0519) |
+| Dernière mise à jour | 2026-12-31 |
 
 ## 1. Motivation
 
@@ -38,7 +29,7 @@ Le pré-contrôle de rendu (make check-m10) refuse une fiche qui contient encore
   l'Allemagne, avec le comportement de remboursement observé ensuite.
 - **Variables** (déclarées dans `dataset.yaml`) :
   - 7 numériques : `duration` (mois, 4 à 72), `credit_amount` (DM, 250 à 18 424, médiane
-    2 320), `installment_commitment` (1-4), `residence_since` (1-4), `age` (19 à 75 ans),
+    2 319,5), `installment_commitment` (1-4), `residence_since` (1-4), `age` (19 à 75 ans),
     `existing_credits`, `num_dependents` ;
   - 13 catégorielles : `checking_status`, `credit_history`, `purpose` (10 modalités),
     `savings_status`, `employment`, `personal_status`, `other_parties`,
@@ -46,7 +37,7 @@ Le pré-contrôle de rendu (make check-m10) refuse une fiche qui contient encore
     `foreign_worker`.
 - **Répartition de la cible :** 700 `good` (70 %), 300 `bad` (30 %).
 - **Qualité :** aucune valeur manquante, aucun doublon exact (vérifié par
-  [À compléter : la suite GX du Lab 3, ex. `gx/…`]).
+  analyse du CSV brut et contrat `gx/expectations/scoring_contract.json`).
 - **Données personnelles :** pas d'identifiant direct (nom, adresse, numéro). Les lignes
   décrivent néanmoins des personnes physiques (âge, situation familiale, emploi,
   nationalité) : un jeu équivalent issu d'une vraie banque serait soumis au RGPD.
@@ -57,9 +48,9 @@ Déclarés dans `dataset.yaml` → `sensitive`, analysés au Lab 8 et surveillé
 
 | Attribut | Groupes | Effectifs | Taux de `bad` observé |
 |---|---|---|---|
-| `age` (découpé) | `<25` / `>=25` | 149 / 851 | 41 % / 28 % |
-| `personal_status` | `male single` / `female div/dep/mar` / `male mar/wid` / `male div/sep` | 548 / 310 / 92 / 50 | 27 % / 35 % / 27 % / 40 % |
-| `foreign_worker` | `yes` / `no` | 963 / 37 | 31 % / 11 % |
+| `age` (découpé) | `<25` / `>=25` | 149 / 851 | 40,94 % / 28,08 % |
+| `personal_status` | `male single` / `female div/dep/mar` / `male mar/wid` / `male div/sep` | 548 / 310 / 92 / 50 | 26,64 % / 35,16 % / 27,17 % / 40,00 % |
+| `foreign_worker` | `yes` / `no` | 963 / 37 | 30,74 % / 10,81 % |
 
 > [!WARNING]
 > **`personal_status` ne permet pas de retrouver le sexe de façon fiable.** La modalité
@@ -94,7 +85,7 @@ Déclarés dans `dataset.yaml` → `sensitive`, analysés au Lab 8 et surveillé
   (`handle_unknown="ignore"`). Il est embarqué dans le modèle servi (pas de *skew*
   entraînement / service).
 - Découpage : 80 / 20 stratifié, `random_state` 42 (`dataset.yaml` → `split`).
-- [À compléter : vos transformations supplémentaires éventuelles, ou « aucune ».]
+- Aucune transformation supplémentaire du dataset brut. Les transformations du modèle sont intégrées au pipeline de prétraitement.
 
 ## 6. Usages
 
@@ -115,8 +106,13 @@ Déclarés dans `dataset.yaml` → `sensitive`, analysés au Lab 8 et surveillé
   commitées dans Git : elles sont versionnées par DVC sur le remote S3 du cours.
 - Le jeu source n'évolue plus. Toute modification locale (nettoyage, enrichissement) passe
   par `src/download.py` ou une étape `dvc.yaml`, jamais par une édition à la main.
-- [À compléter : écarts constatés pendant le projet — anomalies trouvées par GX, drift simulé
-  au Lab 7, etc.]
+- Validation et surveillance réalisées pendant le projet :
+  - Le CSV brut contient 1 000 observations, sans valeur manquante ni doublon.
+  - Le rapport GX `reports/validation.json` contient 67 contrôles, dont 3 échecs concernant duration, checking_status et credit_risk.
+  - Le scénario normal ne détecte aucun drift sur les 20 variables.
+  - Le scénario simulé détecte un drift sur duration, credit_amount et age, soit 15 % des variables.
+  - Les rapports sont conservés dans `reports/drift/normal/` et `reports/drift/simulated/`.
+  - Les audits d'équité du Lab 8 sont documentés dans la Model Card et les rapports de gouvernance.
 
 ## Citation
 
