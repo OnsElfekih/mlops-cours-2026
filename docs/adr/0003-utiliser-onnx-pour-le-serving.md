@@ -10,6 +10,8 @@
 
 ## Contexte
 
+Cet ADR documente rétrospectivement une décision technique prise pendant le Lab 4. Il est rédigé le 31 décembre 2026 à partir des résultats et des artefacts conservés.
+
 Le modèle de scoring doit être déployé dans une API
 conteneurisée et exécuté sur Kubernetes.
 
@@ -40,7 +42,7 @@ La latence médiane passe de 3.451 ms avec scikit-learn
 à 0.077 ms avec ONNX Python, soit une accélération
 d'un facteur 44.7.
 
-Le champion v13 est exporté avec ONNX opset 17.
+Le champion v13 est exporté avec les opsets ai.onnx 17 et ai.onnx.ml 2.
 Son empreinte SHA-256 est conservée dans metadata.json
 pour identifier l'artefact déployé.
 

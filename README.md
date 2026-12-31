@@ -67,10 +67,29 @@ git clone git@github.com:OnsElfekih/mlops-cours-2026.git
 cd mlops-cours-2026
 cp .env.example .env
 make up && make pf
-uv sync && uv run dvc repro && uv run dvc push
+uv sync
 ```
 
-Configurer les identifiants du stockage DVC conformément au Lab 1.
+Configurer les identifiants du stockage DVC dans la configuration
+locale conformément au [Lab 1](labs/m1-versioning/README.md),
+section 10.4, avant toute opération sur le remote.
+
+Sur le même cluster, si le remote contient déjà les artefacts :
+
+```bash
+uv run dvc pull
+uv run dvc repro
+```
+
+Sur un nouveau cluster avec un remote vide :
+
+```bash
+uv run dvc repro
+uv run dvc push
+```
+
+Ne pas versionner les identifiants ni les modifications locales
+de dvc.lock produites lors de la reconstruction sur un autre poste.
 
 Pour installer les composants complémentaires et reproduire
 le pipeline et le déploiement Kubernetes :
@@ -474,7 +493,7 @@ avant leur fusion dans main.
 | Lab 3 | Validation des données et modèles | [Ons #11](https://github.com/OnsElfekih/mlops-cours-2026/pull/11), [Eya #13](https://github.com/OnsElfekih/mlops-cours-2026/pull/13), [Consolidation #14](https://github.com/OnsElfekih/mlops-cours-2026/pull/14) |
 | Lab 4 | Packaging et conteneurisation | [Eya #15](https://github.com/OnsElfekih/mlops-cours-2026/pull/15), [Consolidation #16](https://github.com/OnsElfekih/mlops-cours-2026/pull/16) |
 | Lab 5 | Serving et autoscaling | [Ons #18](https://github.com/OnsElfekih/mlops-cours-2026/pull/18), [Consolidation #19](https://github.com/OnsElfekih/mlops-cours-2026/pull/19), [Intégration #20](https://github.com/OnsElfekih/mlops-cours-2026/pull/20) |
-| Lab 6 | CI/CD et Continuous Training | [Ons #21](https://github.com/OnsElfekih/mlops-cours-2026/pull/21), [Complément Eya #23](https://github.com/OnsElfekih/mlops-cours-2026/pull/23), [Consolidation #24](https://github.com/OnsElfekih/mlops-cours-2026/pull/24) |
+| Lab 6 | CI/CD et Continuous Training | [Ons #21](https://github.com/OnsElfekih/mlops-cours-2026/pull/21), [Intégration du rapport Eya par Ons #23](https://github.com/OnsElfekih/mlops-cours-2026/pull/23), [Consolidation #24](https://github.com/OnsElfekih/mlops-cours-2026/pull/24) |
 | Lab 7 | Monitoring et observabilité | [Ons #29](https://github.com/OnsElfekih/mlops-cours-2026/pull/29), [Consolidation #32](https://github.com/OnsElfekih/mlops-cours-2026/pull/32) |
 | Lab 8 | Gouvernance et sécurité | [Consolidation #38](https://github.com/OnsElfekih/mlops-cours-2026/pull/38) |
 | Lab 9 | LLMOps et RAG | [Ons #37](https://github.com/OnsElfekih/mlops-cours-2026/pull/37), [Eya #39](https://github.com/OnsElfekih/mlops-cours-2026/pull/39), [Consolidation #40](https://github.com/OnsElfekih/mlops-cours-2026/pull/40) |
