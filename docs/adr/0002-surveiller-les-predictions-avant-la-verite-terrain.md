@@ -1,6 +1,6 @@
-# ADR-0001 — Surveiller les prédictions sans labels, ne ré-entraîner que sur la vérité terrain
+# ADR-0002 — Surveiller les prédictions sans labels, ne ré-entraîner que sur la vérité terrain
 
-- **Statut :** proposé
+- **Statut :** accepté
 - **Date :** 2026-12-20
 - **Auteur(s) :** @Eya0519
 - **Relu par :** @OnsElfekih
@@ -72,3 +72,7 @@ produit le rapport HTML. Les deux concordent sur le verdict (test `test_psi_mais
   avec alerte, labels en retard, identifiants inconnus, coût) ;
   `monitoring/prediction-drift/verify.sh` rejoue la démo de bout en bout ; alertes et
   dashboard `scoring-prediction-drift` dans Grafana.
+
+## Acceptation commune
+
+Décision acceptée le 31 décembre 2026. Revue GitHub : PR #35 et PR #42.

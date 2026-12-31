@@ -1,0 +1,34 @@
+data:
+  resource.customizations.health.serving.kserve.io_InferenceService: |
+    local hs = {}
+    hs.status = "Progressing"
+    hs.message = "Waiting for KServe readiness"
+
+    if obj.status == nil then
+      return hs
+    end
+
+    if obj.status.observedGeneration ~= nil
+      and obj.metadata.generation ~= nil
+      and obj.status.observedGeneration < obj.metadata.generation then
+      hs.message = "Waiting for reconciliation"
+      return hs
+    end
+
+    if obj.status.conditions ~= nil then
+      for _, condition in ipairs(obj.status.conditions) do
+        if condition.type == "Ready" then
+          hs.message = condition.message or condition.reason or "KServe Ready condition"
+
+          if condition.status == "True" then
+            hs.status = "Healthy"
+          elseif condition.status == "False" then
+            hs.status = "Degraded"
+          end
+
+          return hs
+        end
+      end
+    end
+
+    return hs

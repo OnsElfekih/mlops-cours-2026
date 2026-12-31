@@ -6,7 +6,7 @@ name: CI scoring
 
 on:  # yamllint disable-line rule:truthy
   push:
-    branches: [main, Ons/m6-gitops]
+    branches: [main, Ons/m6-gitops, Ons/m10-capstone]
     paths:
       - "src/**"
       - "packaging/**"

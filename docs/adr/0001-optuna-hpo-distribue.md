@@ -1,8 +1,9 @@
 # ADR-0001 — Optimiser les hyperparamètres avec Optuna
 
-- Statut : proposé
+- Statut : accepté
 - Date : 2026-12-19
 - Auteur : @OnsElfekih
+- Relu par : @Eya0519
 - Périmètre : extension ext/hpo
 
 ## Contexte
@@ -111,8 +112,7 @@ d'équité. Le candidat 1.0.6 est refusé sur le coût.
 Les alias champion, challenger et optuna-candidate
 restent inchangés.
 
-Le statut de cet ADR reste proposé jusqu'à
-la validation commune du projet.
+La validation commune est enregistrée le 31 décembre 2026 dans le cadre de la PR #42.
 
 Preuves :
 
@@ -138,3 +138,7 @@ Date : 20 décembre 2026.
 
 Le développement individuel est validé.
 L'intégration commune reste soumise à la revue du binôme.
+
+## Acceptation commune
+
+Décision acceptée le 31 décembre 2026. Revue GitHub : PR #33 et PR #42.
