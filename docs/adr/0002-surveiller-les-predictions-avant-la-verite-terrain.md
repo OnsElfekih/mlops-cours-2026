@@ -1,4 +1,4 @@
-# ADR-0001 — Surveiller les prédictions sans labels, ne ré-entraîner que sur la vérité terrain
+# ADR-0002 — Surveiller les prédictions sans labels, ne ré-entraîner que sur la vérité terrain
 
 - **Statut :** proposé
 - **Date :** 2026-12-20

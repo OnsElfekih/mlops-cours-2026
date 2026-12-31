@@ -86,7 +86,7 @@ des pull requests et des rapports conservés dans le dépôt.
 ## S11 — 2026-12-20 — Extension drift-predictions (Eya)
 
 - **Pilote / copilote :** @Eya0519
-- **Fait :** Lab 7 revérifié sur `main` (15/15) ; extension drift-predictions : identifiant de prédiction dans l'API, CronJob (archive S3, PSI des scores, taux de refus, vérité terrain différée, coût métier), deux alertes + runbooks, dashboard Grafana, ADR-0001, 16 tests, `verify.sh` 11/11.
+- **Fait :** Lab 7 revérifié sur `main` (15/15) ; extension drift-predictions : identifiant de prédiction dans l'API, CronJob (archive S3, PSI des scores, taux de refus, vérité terrain différée, coût métier), deux alertes + runbooks, dashboard Grafana, ADR-0002, 16 tests, `verify.sh` 11/11.
 - **Bloqué / appris :** build de l'image du job très lent (PyPI) ; `check-m7` a besoin de trafic récent avec l'en-tête `Host` de l'InferenceService.
 - **Prochaine étape :** relecture de la PR par @OnsElfekih ; déployer la nouvelle image de l'API pour que le job voie les identifiants en production.
 
@@ -148,3 +148,26 @@ des mesures de la version consolidée.
 - Fusion de la PR #41 et création de la branche Ons/m10-capstone.
 - Pré-contrôle hors cluster : 7/18 ; accès Kubernetes bloqué par un certificat TLS pas encore valide.
 - Suite : finalisation des livrables et validation du socle.
+
+## S18 — 2026-12-31 — Revalidation du socle et documentation Capstone
+
+- Pilote : @OnsElfekih.
+- Branche : Ons/m10-capstone.
+- Revalidation des Labs 0 à 8 : 168/168 contrôles.
+- Lab 9 : résultats historiques Ons et Eya, 17/17 chacun.
+- Correction de l'évaluation de santé KServe dans Argo CD.
+- Applications staging et production Synced et Healthy.
+- CI scoring sur la branche Capstone : success.
+- Tests automatisés : 84/84.
+- Monitoring : 5979 requêtes, aucune erreur.
+- Drift : 0/20 variables au-dessus du seuil PSI de 0.25.
+- Gouvernance : 29/29 contrôles.
+- README enrichi avec les contributions des deux membres.
+- Métriques du champion v13 vérifiées directement dans MLflow.
+- Rédaction rétrospective d'un ADR sur le choix ONNX.
+- Pré-contrôle documentaire J2 : 12/15.
+- Extensions fusionnées et approuvées : PR #33 et #35.
+- Avertissement credit_risk analysé : le code d'export
+  utilise cfg.target pour générer les métadonnées JSON.
+- Suite : relecture des ADR, reconstitution des jalons Git,
+  validation des extensions et préparation des livrables finaux.

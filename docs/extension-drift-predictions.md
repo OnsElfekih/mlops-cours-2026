@@ -45,7 +45,7 @@ renvoyé par l'API, lot non dérivé sans alerte, lot dérivé avec alerte, fen�
 labels en retard et identifiants inconnus, coût métier, dégradation, séquence complète du job
 avec horloge simulée, concordance du PSI avec Evidently. Script rejouable `verify.sh`.
 
-**ADR.** [ADR-0001](adr/0001-surveiller-les-predictions-avant-la-verite-terrain.md) : quels
+**ADR.** [ADR-0002](adr/0002-surveiller-les-predictions-avant-la-verite-terrain.md) : quels
 signaux surveiller sans labels, et pourquoi seule la vérité terrain déclenche le
 ré-entraînement.
 
