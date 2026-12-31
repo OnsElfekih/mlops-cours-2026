@@ -37,7 +37,7 @@ def log_line(i: int, p: float, **extra) -> str:
         "api_version": "2.1",
         "probability": p,
         "prediction": int(p >= 0.5),
-        "features": {"age": 30},
+        "features": {cfg.numeric[0]: 30} if cfg.numeric else {},
     } | extra
     return json.dumps(rec)
 
