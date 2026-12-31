@@ -79,3 +79,10 @@ Preuve : [Validation finale du Lab 8](../reports/m8/consolidated-scan/check-m8.l
 
 Les résultats historiques d'Ons et Eya sont conservés séparément
 des mesures de la version consolidée.
+
+## 30 décembre 2026 — Déploiement cloud de l'API (Eya)
+
+- **Pilote / copilote :** @Eya0519
+- **Fait :** API de scoring en ligne sur Google Cloud Run (`europe-west1`) à partir de l'image 2.1.27 de la CI ; accès public en HTTPS, 2 instances au plus, journal des prédictions désactivé ; alerte de budget à 10 $ par mois. `/health`, `/metadata` (champion v13), `/docs` et `/predict` vérifiés sur l'URL publique.
+- **Bloqué / appris :** la première révision ne devenait pas prête : la sonde de démarrage de la console visait le port 8080 alors que l'API écoute sur 8000. Corrigé dans le YAML du service.
+- **Prochaine étape :** tester `/docs` depuis un téléphone, poser le QR code sur le poster, supprimer le service après l'évaluation.
