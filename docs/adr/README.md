@@ -34,6 +34,6 @@ pour le socle (une seule suffit, mais choisissez une vraie décision) :
 | N° | Titre | Statut | Périmètre | Auteur |
 |---|---|---|---|---|
 | [0000](0000-modele.md) | Modèle d'ADR | — | — | — |
-| [0001](0001-optuna-hpo-distribue.md) | Optimiser les hyperparamètres avec Optuna | Proposé | ext/hpo | @OnsElfekih |
-| [0002](0002-surveiller-les-predictions-avant-la-verite-terrain.md) | Surveiller les prédictions et la vérité terrain | Proposé | ext/drift-predictions | @Eya0519 |
-| [0003](0003-utiliser-onnx-pour-le-serving.md) | Utiliser ONNX pour le serving | Proposé | Socle Lab 4 | @OnsElfekih |
+| [0001](0001-optuna-hpo-distribue.md) | Optimiser les hyperparamètres avec Optuna | Accepté | ext/hpo | @OnsElfekih |
+| [0002](0002-surveiller-les-predictions-avant-la-verite-terrain.md) | Surveiller les prédictions et la vérité terrain | Accepté | ext/drift-predictions | @Eya0519 |
+| [0003](0003-utiliser-onnx-pour-le-serving.md) | Utiliser ONNX pour le serving | Accepté | Socle Lab 4 | @OnsElfekih |

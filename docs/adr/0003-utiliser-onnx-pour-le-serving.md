@@ -1,9 +1,9 @@
 # ADR-0003 — Utiliser ONNX pour le serving du modèle
 
-- **Statut :** proposé
+- **Statut :** accepté
 - **Date :** 2026-12-31
 - **Auteur(s) :** @OnsElfekih
-- **Relu par :** relecture de @Eya0519 à effectuer
+- **Relu par :** @Eya0519
 - **Périmètre :** socle (Lab 4)
 - **Liens :** PR #15, PR #16, PR #20,
   [benchmark ONNX](../../reports/benchmark.md)
@@ -59,3 +59,7 @@ pour identifier l'artefact déployé.
   et comparaison des prédictions après export.
   Le benchmark devra être rejoué si le modèle ou le
   moteur d'inférence change.
+
+## Acceptation commune
+
+Décision acceptée le 31 décembre 2026. Revue GitHub : PR #42.
