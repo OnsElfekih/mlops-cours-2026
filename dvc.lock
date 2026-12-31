@@ -58,8 +58,8 @@ stages:
       size: 8225
     - path: src/prepare.py
       hash: md5
-      md5: 0945c3744eaaf796beeaf3ded7b9d05a
-      size: 2287
+      md5: efd7b4c90265b954e38f4bfa25ebafd4
+      size: 2241
     params:
       params.yaml:
         prepare:
